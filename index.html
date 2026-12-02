@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>漢字で went!! 二学期末版（重要語・評論語）</title>
+  <title>漢字で went!! 二学期末版</title>
   <style>
     :root {
       --bg-0: #060913;
@@ -76,7 +76,7 @@
 
     .title-area {
       text-align: center;
-      margin: 12px 0 22px;
+      margin: 10px 0 20px;
     }
 
     .edition-tag {
@@ -116,15 +116,15 @@
     .menu-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .menu-btn {
       width: 100%;
-      padding: 16px 18px;
+      padding: 15px 17px;
       border-radius: var(--radius-lg);
       font-family: inherit;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 900;
       cursor: pointer;
       border: 1.5px solid var(--line);
@@ -133,7 +133,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: transform 0.08s ease;
+      gap: 8px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     .menu-btn:active {
@@ -144,8 +145,8 @@
       background: linear-gradient(135deg, var(--cyan), var(--indigo));
       border: none;
       color: #fff;
-      font-size: 1.15rem;
-      padding: 18px 18px;
+      font-size: 1.12rem;
+      padding: 17px 18px;
       box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
     }
 
@@ -153,15 +154,20 @@
       background: linear-gradient(135deg, var(--amber), var(--orange));
       border: none;
       color: #fff;
-      font-size: 1.15rem;
-      padding: 18px 18px;
+      font-size: 1.12rem;
+      padding: 17px 18px;
       box-shadow: 0 10px 24px rgba(249, 115, 22, 0.28);
+    }
+
+    .menu-btn.skip-prev-on {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(16, 185, 129, 0.14);
     }
 
     .menu-sub-tag {
       font-size: 0.74rem;
       font-weight: 800;
-      background: rgba(0, 0, 0, 0.26);
+      background: rgba(0, 0, 0, 0.28);
       padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
@@ -209,18 +215,6 @@
       color: #fff;
     }
 
-    .btn-emerald {
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      border: none;
-      color: #fff;
-    }
-
-    .btn-rose {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(244, 63, 94, 0.4);
-      color: #fda4af;
-    }
-
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -236,7 +230,7 @@
       margin: 10px 0 4px;
     }
 
-    select, input[type="text"], textarea {
+    select {
       width: 100%;
       background: var(--bg-0);
       color: var(--ink-1);
@@ -247,11 +241,6 @@
       font-size: 0.9rem;
     }
 
-    textarea {
-      min-height: 92px;
-    }
-
-    /* 選択問題プレイ画面 */
     .timer-track {
       height: 8px;
       background: rgba(255, 255, 255, 0.1);
@@ -321,11 +310,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .choice-btn:active:not(:disabled) {
-      transform: scale(0.98);
     }
 
     .choice-btn:disabled {
@@ -433,14 +417,19 @@
           <span id="badgeHyorong" class="menu-sub-tag">51問</span>
         </button>
 
+        <button id="btnToggleSkipPrev" class="menu-btn">
+          <span>🚫 前回出たところは出さない</span>
+          <span id="skipPrevBadge" class="menu-sub-tag">OFF</span>
+        </button>
+
         <button id="btnMenuHistory" class="menu-btn">
           <span>🕘 前回の漢字</span>
           <span id="histBadge" class="menu-sub-tag">0問</span>
         </button>
 
         <button id="btnMenuScope" class="menu-btn">
-          <span>📚 出題範囲を設定</span>
-          <span class="menu-sub-tag">範囲 / 追加</span>
+          <span>📋 出題範囲確認</span>
+          <span class="menu-sub-tag">全問題一覧</span>
         </button>
       </div>
     </section>
@@ -516,129 +505,125 @@
       <div id="historyList" class="list-box"></div>
     </section>
 
-    <!-- 5. 出題範囲を設定 -->
+    <!-- 5. 出題範囲確認（変更なし・閲覧専用） -->
     <section id="viewScope" class="hidden">
       <div class="sub-header">
-        <h2 class="sub-title">📚 出題範囲を設定</h2>
+        <h2 class="sub-title">📋 出題範囲確認</h2>
         <button class="btn back-menu">← メニュー</button>
       </div>
 
-      <label for="scopeDeckSelect">編集する範囲を選択</label>
-      <select id="scopeDeckSelect"></select>
-
-      <label for="bulkText">選択問題を追加（1行に「問題文, ①の語句, ②の語句, 正解番号(1または2), 意味・解説」）</label>
-      <textarea id="bulkText" placeholder="例：&#10;新しい（ ①異相 ②位相 ）の議論が始まった。, 異相, 位相, 1, ①異相＝普通と違う人相や姿 / ②位相＝変化する物が特定の場面でとる姿"></textarea>
-      <div class="btn-row">
-        <button id="btnAddBulk" class="btn btn-emerald">追加する</button>
-      </div>
+      <label for="viewDeckSelect">確認する範囲を選択</label>
+      <select id="viewDeckSelect"></select>
+      <p id="viewDeckCountText" class="muted" style="margin-top:6px;"></p>
 
       <div id="scopeItemsList" class="list-box"></div>
     </section>
   </div>
 
   <script>
-    const KEY_DECKS = "kanji_went_choice_decks_v1";
-    const KEY_HIST = "kanji_went_choice_hist_v1";
-    const KEY_CFG = "kanji_went_choice_cfg_v1";
+    const KEY_HIST = "kanji_went_v5_hist";
+    const KEY_SEEN = "kanji_went_v5_seen";
+    const KEY_CFG = "kanji_went_v5_cfg";
 
-    // 写真（第4章 評論語【2 重要語】1〜11、【3 カタカナ語】1〜51）の選択問題データ
-    const DEFAULT_DECKS = [
+    // 写真（第4章 評論語【2 重要語】1〜11、【3 カタカナ語】①〜③ 全51問）をすべて収録
+    const DECKS = [
       {
         id: "juyogo",
         name: "スタート（重要語）",
         items: [
-          { q: "日本語は男と女で使用する言語の（ ①異相 ②位相 ）がかなり違っている。", c1: "異相", c2: "位相", ans: 1, hint: "①異相＝普通と違う人相や姿 ／ ②位相＝変化する物が特定の場面でとる姿" },
-          { q: "証拠が（ ①醸造 ②捏造 ）されることがあってはならない。", c1: "醸造", c2: "捏造", ans: 2, hint: "①醸造＝発酵の働きで酒などを造ること ／ ②捏造＝ないものをあるように偽って作り上げること" },
-          { q: "権利や義務といったものは、何をなすべきかという（ ①当為 ②有為 ）の問題として存在する。", c1: "当為", c2: "有為", ans: 1, hint: "①当為＝当然そうするべきこと ／ ②有為＝才能のあること" },
-          { q: "うまくごまかしたつもりだったが、博士はすぐに私の正体を（ ①看過 ②看破 ）した。", c1: "看過", c2: "看破", ans: 2, hint: "①看過＝見過ごすこと・大目に見ること ／ ②看破＝隠れている物事を見破ること" },
-          { q: "施設を利用する人の（ ①便宜 ②時宜 ）を図る工夫が施されている。", c1: "便宜", c2: "時宜", ans: 1, hint: "①便宜＝都合のよいこと ／ ②時宜＝ちょうどよい頃合い" },
-          { q: "急速な近代化の（ ①迫害 ②弊害 ）が国の至るところに見受けられる。", c1: "迫害", c2: "弊害", ans: 2, hint: "①迫害＝苦しめ虐げること ／ ②弊害＝害となる悪いこと" },
-          { q: "妹が（ ①殊勝 ②殊勲 ）な態度をするのは、決まっておねだりをするときだ。", c1: "殊勝", c2: "殊勲", ans: 1, hint: "①殊勝＝けなげであるさま ／ ②殊勲＝際立って優れた手柄" },
-          { q: "大衆を巻きこんだ運動が（ ①暫時 ②漸次 ）勢いを増して大きなうねりとなった。", c1: "暫時", c2: "漸次", ans: 2, hint: "①暫時＝しばらく ／ ②漸次＝次第に・だんだん" },
-          { q: "暴動を（ ①駆動 ②扇動 ）した罪で首謀者二人が裁判にかけられた。", c1: "駆動", c2: "扇動", ans: 2, hint: "①駆動＝力を伝えて動かすこと ／ ②扇動＝気持ちをあおってある行動をするよう仕向けること" },
-          { q: "皇位継承の争いや異民族の侵入によりローマ帝国は徐々に（ ①凋落 ②陥落 ）していった。", c1: "凋落", c2: "陥落", ans: 1, hint: "①凋落＝落ちぶれること ／ ②陥落＝攻め落とされること" },
-          { q: "強固に見えた両国の同盟があっという間に（ ①氷解 ②瓦解 ）した。", c1: "氷解", c2: "瓦解", ans: 2, hint: "①氷解＝疑念や恨みなどがすっかり消えること ／ ②瓦解＝一部の崩れから全体が崩れること" }
+          { id: "j1", q: "日本語は男と女で使用する言語の（ ①異相 ②位相 ）がかなり違っている。", c1: "異相", c2: "位相", ans: 1, hint: "①異相＝普通と違う人相や姿 ／ ②位相＝変化する物が特定の場面でとる姿" },
+          { id: "j2", q: "証拠が（ ①醸造 ②捏造 ）されることがあってはならない。", c1: "醸造", c2: "捏造", ans: 2, hint: "①醸造＝発酵の働きで酒などを造ること ／ ②捏造＝ないものをあるように偽って作り上げること" },
+          { id: "j3", q: "権利や義務といったものは、何をなすべきかという（ ①当為 ②有為 ）の問題として存在する。", c1: "当為", c2: "有為", ans: 1, hint: "①当為＝当然そうするべきこと ／ ②有為＝才能のあること" },
+          { id: "j4", q: "うまくごまかしたつもりだったが、博士はすぐに私の正体を（ ①看過 ②看破 ）した。", c1: "看過", c2: "看破", ans: 2, hint: "①看過＝見過ごすこと・大目に見ること ／ ②看破＝隠れている物事を見破ること" },
+          { id: "j5", q: "施設を利用する人の（ ①便宜 ②時宜 ）を図る工夫が施されている。", c1: "便宜", c2: "時宜", ans: 1, hint: "①便宜＝都合のよいこと ／ ②時宜＝ちょうどよい頃合い" },
+          { id: "j6", q: "急速な近代化の（ ①迫害 ②弊害 ）が国の至るところに見受けられる。", c1: "迫害", c2: "弊害", ans: 2, hint: "①迫害＝苦しめ虐げること ／ ②弊害＝害となる悪いこと" },
+          { id: "j7", q: "妹が（ ①殊勝 ②殊勲 ）な態度をするのは、決まっておねだりをするときだ。", c1: "殊勝", c2: "殊勲", ans: 1, hint: "①殊勝＝けなげであるさま ／ ②殊勲＝際立って優れた手柄" },
+          { id: "j8", q: "大衆を巻きこんだ運動が（ ①暫時 ②漸次 ）勢いを増して大きなうねりとなった。", c1: "暫時", c2: "漸次", ans: 2, hint: "①暫時＝しばらく ／ ②漸次＝次第に・だんだん" },
+          { id: "j9", q: "暴動を（ ①駆動 ②扇動 ）した罪で首謀者二人が裁判にかけられた。", c1: "駆動", c2: "扇動", ans: 2, hint: "①駆動＝力を伝えて動かすこと ／ ②扇動＝気持ちをあおってある行動をするよう仕向けること" },
+          { id: "j10", q: "皇位継承の争いや異民族の侵入によりローマ帝国は徐々に（ ①凋落 ②陥落 ）していった。", c1: "凋落", c2: "陥落", ans: 1, hint: "①凋落＝落ちぶれること ／ ②陥落＝攻め落とされること" },
+          { id: "j11", q: "強固に見えた両国の同盟があっという間に（ ①氷解 ②瓦解 ）した。", c1: "氷解", c2: "瓦解", ans: 2, hint: "①氷解＝疑念や恨みなどがすっかり消えること ／ ②瓦解＝一部の崩れから全体が崩れること" }
         ]
       },
       {
         id: "hyorong",
         name: "スタート（評論語）",
         items: [
-          { q: "民族の（ ①アイデンティティー ②アカウンタビリティー ）は言語にある。", c1: "アイデンティティー", c2: "アカウンタビリティー", ans: 1, hint: "①アイデンティティー＝自己同一性・主体性 ／ ②アカウンタビリティー＝説明責任" },
-          { q: "戦後、世界中で（ ①ヒエラルキー ②イデオロギー ）の対立が見られた。", c1: "ヒエラルキー", c2: "イデオロギー", ans: 2, hint: "①ヒエラルキー＝身分階層制・位階制 ／ ②イデオロギー＝政治や社会に対する考え方・思想傾向" },
-          { q: "肉親への（ ①アンビシャス ②アンビバレント ）な愛憎の感情に悩む。", c1: "アンビシャス", c2: "アンビバレント", ans: 2, hint: "①アンビシャス＝大志を抱いているさま ／ ②アンビバレント＝両面価値・相反する二つの感情" },
-          { q: "会話のユーモアや（ ①アイロニー ②トポロジー ）のセンスを磨く。", c1: "アイロニー", c2: "トポロジー", ans: 1, hint: "①アイロニー＝皮肉・風刺 ／ ②トポロジー＝位相（変化する物が特定の場面でとる姿）" },
-          { q: "奇想天外な（ ①イマジネーション ②フィクション ）を読むと心が躍る。", c1: "イマジネーション", c2: "フィクション", ans: 2, hint: "①イマジネーション＝想像・想像力 ／ ②フィクション＝虚構・つくりごと・小説" },
-          { q: "翻訳には訳者の（ ①ニュアンス ②バイアス ）がかかることがある。", c1: "ニュアンス", c2: "バイアス", ans: 2, hint: "①ニュアンス＝微妙な差異・調子・色合い ／ ②バイアス＝先入観・偏見（偏った物の見方）" },
-          { q: "「急がば回れ」は（ ①コモンセンス ②パラドックス ）の典型である。", c1: "コモンセンス", c2: "パラドックス", ans: 2, hint: "①コモンセンス＝常識 ／ ②パラドックス＝逆説（矛盾するようでも真理を含む説）" },
-          { q: "環境問題は（ ①パラドキシカル ②グローバル ）な視点で対策を考える。", c1: "パラドキシカル", c2: "グローバル", ans: 2, hint: "①パラドキシカル＝逆説的な ／ ②グローバル＝全地球的規模の" },
-          { q: "既成の秩序や価値を認めない（ ①エゴイズム ②ニヒリズム ）が流行した。", c1: "エゴイズム", c2: "ニヒリズム", ans: 2, hint: "①エゴイズム＝利己主義 ／ ②ニヒリズム＝虚無主義" },
-          { q: "団結を図る手段として（ ①ナショナリズム ②アナーキズム ）が利用される。", c1: "ナショナリズム", c2: "アナーキズム", ans: 1, hint: "①ナショナリズム＝国家主義・民族主義 ／ ②アナーキズム＝無政府主義" },
-          { q: "すきのない（ ①ロジカル ②ローカル ）な説明で相手を説き伏せる。", c1: "ロジカル", c2: "ローカル", ans: 1, hint: "①ロジカル＝論理的な ／ ②ローカル＝地方の・その土地特有の" },
-          { q: "長年同じ仕事を続けると（ ①マンネリズム ②センチメンタリズム ）に陥る。", c1: "マンネリズム", c2: "センチメンタリズム", ans: 1, hint: "①マンネリズム＝型通りで独創性に欠けること ／ ②センチメンタリズム＝感傷的になりやすい心理的傾向" },
-          { q: "聴衆は（ ①ステレオタイプ ②プロトタイプ ）な演説にはあきあきしている。", c1: "ステレオタイプ", c2: "プロトタイプ", ans: 1, hint: "①ステレオタイプ＝思考や行動が型にはまっていること ／ ②プロトタイプ＝原型・試作品・本質などを最もよく表したもの" },
-          { q: "世代を超えて円滑な（ ①コミュニケーション ②イニシエーション ）を図る。", c1: "コミュニケーション", c2: "イニシエーション", ans: 1, hint: "①コミュニケーション＝情報伝達・意思の疎通 ／ ②イニシエーション＝通過儀礼（人生の節目に行われる儀礼）" },
-          { q: "秀逸な（ ①メソッド ②メタファー ）は表現にインパクトを与える。", c1: "メソッド", c2: "メタファー", ans: 2, hint: "①メソッド＝方法・手順・体系 ／ ②メタファー＝隠喩" },
-          { q: "一つ一つの（ ①プロセス ②プロパガンダ ）を経て、完成に至る。", c1: "プロセス", c2: "プロパガンダ", ans: 1, hint: "①プロセス＝過程・工程 ／ ②プロパガンダ＝主義や主張などの宣伝" },
-          { q: "人や物の流れは（ ①ボーダーライン ②ボーダーレス ）になってきた。", c1: "ボーダーライン", c2: "ボーダーレス", ans: 2, hint: "①ボーダーライン＝境界線・境目 ／ ②ボーダーレス＝境界や国境のない状態・あやふやなこと" },
-          { q: "色即是空は仏教の（ ①テーゼ ②アンチテーゼ ）として有名である。", c1: "テーゼ", c2: "アンチテーゼ", ans: 1, hint: "①テーゼ＝最初の命題・綱領 ／ ②アンチテーゼ＝ある命題主張に対立する命題主張・反定立" },
-          { q: "（ ①バーチャルリアリティー ②リアリティー ）の技術の技術を活用した娯楽施設。", c1: "バーチャルリアリティー", c2: "リアリティー", ans: 1, hint: "①バーチャルリアリティー＝仮想現実 ／ ②リアリティー＝真実性・現実感" },
-          { q: "青春の挫折を（ ①モノクローム ②グロテスク ）なまでに描いた作品。", c1: "モノクローム", c2: "グロテスク", ans: 2, hint: "①モノクローム＝単彩画・白黒の写真や映画 ／ ②グロテスク＝異様なさま・不気味なさま・怪奇なさま" },
-          { q: "睡眠の（ ①メカニズム ②メタレベル ）を脳波によって解き明かす。", c1: "メカニズム", c2: "メタレベル", ans: 1, hint: "①メカニズム＝機械装置・機構・組織 ／ ②メタレベル＝より上位の次元・超越的な次元" },
-          { q: "国中の資産が（ ①ブルジョア ②プロレタリア ）階級の手に握られている。", c1: "ブルジョア", c2: "プロレタリア", ans: 1, hint: "①ブルジョア＝資本家・金持ち ／ ②プロレタリア＝無産者・労働者" },
-          { q: "駅舎は民話をモチーフにした（ ①ユニバーサル ②ユニーク ）なものだ。", c1: "ユニバーサル", c2: "ユニーク", ans: 2, hint: "①ユニバーサル＝普遍的・世界的 ／ ②ユニーク＝独特なさま・独自なさま" },
-          { q: "私小説的（ ①リアリズム ②リリシズム ）を離れて空想の世界に遊ぶ。", c1: "リアリズム", c2: "リリシズム", ans: 2, hint: "①リアリズム＝現実主義・写実主義 ／ ②リリシズム＝叙情主義・叙情詩的なおもむきや味わい" },
-          { q: "世界の始まりに（ ①プレゼンス ②ロゴス ）と神がすでに存在した。", c1: "プレゼンス", c2: "ロゴス", ans: 2, hint: "①プレゼンス＝存在感・影響力 ／ ②ロゴス＝言葉・理性・論理" },
-          { q: "ほとばしるような（ ①バイブル ②パトス ）が物語全体に溢れている。", c1: "バイブル", c2: "パトス", ans: 2, hint: "①バイブル＝キリスト教の聖典・聖書 ／ ②パトス＝情念" },
-          { q: "（ ①ロジック ②レトリック ）に習熟すれば達意の文章が書ける。", c1: "ロジック", c2: "レトリック", ans: 2, hint: "①ロジック＝論理・論理学 ／ ②レトリック＝修辞（言葉を効果的に使うこと）" },
-          { q: "AIで気候変動の（ ①シミュレーション ②エスカレーション ）を行う。", c1: "シミュレーション", c2: "エスカレーション", ans: 1, hint: "①シミュレーション＝模擬実験 ／ ②エスカレーション＝段階的な拡大" },
-          { q: "判官贔屓は日本人に共通の（ ①モダニティー ②メンタリティー ）だ。", c1: "モダニティー", c2: "メンタリティー", ans: 2, hint: "①モダニティー＝現代性 ／ ②メンタリティー＝精神構造・心的傾向" },
-          { q: "イソップ物語には多くの（ ①アレゴリー ②カテゴリー ）が含まれている。", c1: "アレゴリー", c2: "カテゴリー", ans: 1, hint: "①アレゴリー＝寓喩・たとえ話 ／ ②カテゴリー＝範疇（物事の内容による分類）" },
-          { q: "情報化社会では（ ①フロンティア ②メディア ）が大きな影響力を持つ。", c1: "フロンティア", c2: "メディア", ans: 2, hint: "①フロンティア＝辺境・最前線 ／ ②メディア＝手段・媒介物（特に情報媒体）" },
-          { q: "知らない単語は（ ①コンテクスト ②コンセンサス ）から判断する。", c1: "コンテクスト", c2: "コンセンサス", ans: 1, hint: "①コンテクスト＝文脈・脈絡 ／ ②コンセンサス＝意見の一致・合意" },
-          { q: "組織のあり方を羊の群れとの（ ①アパシー ②アナロジー ）で論じる。", c1: "アパシー", c2: "アナロジー", ans: 2, hint: "①アパシー＝無気力・無感動 ／ ②アナロジー＝類似・類推・相似" },
-          { q: "当然ながら神を冒瀆することは（ ①ダミー ②タブー ）とされている。", c1: "ダミー", c2: "タブー", ans: 2, hint: "①ダミー＝替え玉・人形・人体模型 ／ ②タブー＝禁忌・呪術的宗教的な禁制" },
-          { q: "有産階級と（ ①プロテスタント ②プロレタリアート ）は対立する関係にある。", c1: "プロテスタント", c2: "プロレタリアート", ans: 2, hint: "①プロテスタント＝（キリスト教の）新教徒・新教 ／ ②プロレタリアート＝労働者階級・無産階級" },
-          { q: "資本主義とは異なる（ ①パースペクティブ ②オルタナティブ ）を追求する。", c1: "パースペクティブ", c2: "オルタナティブ", ans: 2, hint: "①パースペクティブ＝遠近法 ／ ②オルタナティブ＝代案・あることの代わりにとる方法" },
-          { q: "先行する名作の（ ①クオリティー ②パロディー ）を個人的に作り楽しむ。", c1: "クオリティー", c2: "パロディー", ans: 2, hint: "①クオリティー＝品質・性質 ／ ②パロディー＝もじり・風刺化した作品" },
-          { q: "（ ①オーソリティー ②マイノリティー ）の意見も尊重されて然るべきである。", c1: "オーソリティー", c2: "マイノリティー", ans: 2, hint: "①オーソリティー＝権威（者）・大家 ／ ②マイノリティー＝少数派・少数民族" },
-          { q: "性別役割分担に固執するのは（ ①スノビズム ②アナクロニズム ）だ。", c1: "スノビズム", c2: "アナクロニズム", ans: 2, hint: "①スノビズム＝俗物根性・紳士気取り ／ ②アナクロニズム＝時代錯誤（時代の風潮に逆行していること）" },
-          { q: "孤独の美化は（ ①マキャベリズム ②ナルシシズム ）への第一歩である。", c1: "マキャベリズム", c2: "ナルシシズム", ans: 2, hint: "①マキャベリズム＝手段を選ばないやり方 ／ ②ナルシシズム＝自己愛・自己陶酔・うぬぼれ" },
-          { q: "マーライオンはシンガポールの（ ①シグナル ②シンボル ）だ。", c1: "シグナル", c2: "シンボル", ans: 2, hint: "①シグナル＝合図・信号 ／ ②シンボル＝象徴（代表的なしるし）・記号" },
-          { q: "放水量を増減してダムの水位を（ ①コントロール ②フィードバック ）する。", c1: "コントロール", c2: "フィードバック", ans: 1, hint: "①コントロール＝制御・支配・調整 ／ ②フィードバック＝結果を原因に戻して反映させ、調整すること" },
-          { q: "成果を得るために少しは（ ①リスク ②モラル ）を冒す必要がある。", c1: "リスク", c2: "モラル", ans: 1, hint: "①リスク＝危険・冒険 ／ ②モラル＝道徳・倫理" },
-          { q: "時代によって必要とされる（ ①デモクラシー ②リテラシー ）は異なる。", c1: "デモクラシー", c2: "リテラシー", ans: 2, hint: "①デモクラシー＝民主主義 ／ ②リテラシー＝その時代を生きるために最低限必要とされる能力" },
-          { q: "近代における学問の（ ①パラフレーズ ②パラダイム ）を明確に提示する。", c1: "パラフレーズ", c2: "パラダイム", ans: 2, hint: "①パラフレーズ＝わかりやすく言い換えること ／ ②パラダイム＝ある時代を特徴づける理論的枠組み・範例" },
-          { q: "乳幼児の段階から（ ①エゴ ②エスプリ ）はすでに芽生えている。", c1: "エゴ", c2: "エスプリ", ans: 1, hint: "①エゴ＝自己・自我 ／ ②エスプリ＝機知（とっさに対応できる鋭い才知）" },
-          { q: "人体は微小な（ ①コスモポリタン ②コスモス ）と呼ぶことができる。", c1: "コスモポリタン", c2: "コスモス", ans: 2, hint: "①コスモポリタン＝世界市民・国際人 ／ ②コスモス＝秩序・整然とした宇宙" },
-          { q: "幸福の（ ①イズム ②イデア ）は本当の幸福を必ずしも規定しない。", c1: "イズム", c2: "イデア", ans: 2, hint: "①イズム＝主義・説 ／ ②イデア＝理念（根本的な考え方）・観念（思い浮かべたことや考えたこと）" },
-          { q: "二つの選択肢の間で（ ①ジレンマ ②トラウマ ）に陥っている。", c1: "ジレンマ", c2: "トラウマ", ans: 1, hint: "①ジレンマ＝板挟み（どちらとも決めかねること） ／ ②トラウマ＝精神的外傷（恐怖やショックなどにより精神に受けた傷）" },
-          { q: "問題解決のために国際的で（ ①マクロ ②マイナー ）な視点が必要だ。", c1: "マクロ", c2: "マイナー", ans: 1, hint: "①マクロ＝巨視的・大きい ／ ②マイナー＝規模や重要度が小さい・あまり知られていない" },
-          { q: "今日の政治状況は（ ①ディスタンス ②カオス ）と呼ぶにふさわしい。", c1: "ディスタンス", c2: "カオス", ans: 2, hint: "①ディスタンス＝距離・間隔 ／ ②カオス＝混沌（物事の区別などがはっきりしないさま）・無秩序" }
+          // カタカナ語 ①（1〜17）
+          { id: "h1", q: "民族の（ ①アイデンティティー ②アカウンタビリティー ）は言語にある。", c1: "アイデンティティー", c2: "アカウンタビリティー", ans: 1, hint: "①アイデンティティー＝自己同一性・主体性 ／ ②アカウンタビリティー＝説明責任" },
+          { id: "h2", q: "戦後、世界中で（ ①ヒエラルキー ②イデオロギー ）の対立が見られた。", c1: "ヒエラルキー", c2: "イデオロギー", ans: 2, hint: "①ヒエラルキー＝身分階層制・位階制 ／ ②イデオロギー＝政治や社会に対する考え方・思想傾向" },
+          { id: "h3", q: "肉親への（ ①アンビシャス ②アンビバレント ）な愛憎の感情に悩む。", c1: "アンビシャス", c2: "アンビバレント", ans: 2, hint: "①アンビシャス＝大志を抱いているさま ／ ②アンビバレント＝両面価値・相反する二つの感情" },
+          { id: "h4", q: "会話のユーモアや（ ①アイロニー ②トポロジー ）のセンスを磨く。", c1: "アイロニー", c2: "トポロジー", ans: 1, hint: "①アイロニー＝皮肉・風刺 ／ ②トポロジー＝位相（変化する物が特定の場面でとる姿）" },
+          { id: "h5", q: "奇想天外な（ ①イマジネーション ②フィクション ）を読むと心が躍る。", c1: "イマジネーション", c2: "フィクション", ans: 2, hint: "①イマジネーション＝想像・想像力 ／ ②フィクション＝虚構・つくりごと・小説" },
+          { id: "h6", q: "翻訳には訳者の（ ①ニュアンス ②バイアス ）がかかることがある。", c1: "ニュアンス", c2: "バイアス", ans: 2, hint: "①ニュアンス＝微妙な差異・調子・色合い ／ ②バイアス＝先入観・偏見（偏った物の見方）" },
+          { id: "h7", q: "「急がば回れ」は（ ①コモンセンス ②パラドックス ）の典型である。", c1: "コモンセンス", c2: "パラドックス", ans: 2, hint: "①コモンセンス＝常識 ／ ②パラドックス＝逆説（矛盾するようでも真理を含む説）" },
+          { id: "h8", q: "環境問題は（ ①パラドキシカル ②グローバル ）な視点で対策を考える。", c1: "パラドキシカル", c2: "グローバル", ans: 2, hint: "①パラドキシカル＝逆説的な ／ ②グローバル＝全地球的規模の" },
+          { id: "h9", q: "既成の秩序や価値を認めない（ ①エゴイズム ②ニヒリズム ）が流行した。", c1: "エゴイズム", c2: "ニヒリズム", ans: 2, hint: "①エゴイズム＝利己主義 ／ ②ニヒリズム＝虚無主義" },
+          { id: "h10", q: "団結を図る手段として（ ①ナショナリズム ②アナーキズム ）が利用される。", c1: "ナショナリズム", c2: "アナーキズム", ans: 1, hint: "①ナショナリズム＝国家主義・民族主義 ／ ②アナーキズム＝無政府主義" },
+          { id: "h11", q: "すきのない（ ①ロジカル ②ローカル ）な説明で相手を説き伏せる。", c1: "ロジカル", c2: "ローカル", ans: 1, hint: "①ロジカル＝論理的な ／ ②ローカル＝地方の・その土地特有の" },
+          { id: "h12", q: "長年同じ仕事を続けると（ ①マンネリズム ②センチメンタリズム ）に陥る。", c1: "マンネリズム", c2: "センチメンタリズム", ans: 1, hint: "①マンネリズム＝型通りで独創性に欠けること ／ ②センチメンタリズム＝感傷的になりやすい心理的傾向" },
+          { id: "h13", q: "聴衆は（ ①ステレオタイプ ②プロトタイプ ）な演説にはあきあきしている。", c1: "ステレオタイプ", c2: "プロトタイプ", ans: 1, hint: "①ステレオタイプ＝思考や行動が型にはまっていること ／ ②プロトタイプ＝原型・試作品・本質などを最もよく表したもの" },
+          { id: "h14", q: "世代を超えて円滑な（ ①コミュニケーション ②イニシエーション ）を図る。", c1: "コミュニケーション", c2: "イニシエーション", ans: 1, hint: "①コミュニケーション＝情報伝達・意思の疎通 ／ ②イニシエーション＝通過儀礼（人生の節目に行われる儀礼）" },
+          { id: "h15", q: "秀逸な（ ①メソッド ②メタファー ）は表現にインパクトを与える。", c1: "メソッド", c2: "メタファー", ans: 2, hint: "①メソッド＝方法・手順・体系 ／ ②メタファー＝隠喩" },
+          { id: "h16", q: "一つ一つの（ ①プロセス ②プロパガンダ ）を経て、完成に至る。", c1: "プロセス", c2: "プロパガンダ", ans: 1, hint: "①プロセス＝過程・工程 ／ ②プロパガンダ＝主義や主張などの宣伝" },
+          { id: "h17", q: "人や物の流れは（ ①ボーダーライン ②ボーダーレス ）になってきた。", c1: "ボーダーライン", c2: "ボーダーレス", ans: 2, hint: "①ボーダーライン＝境界線・境目 ／ ②ボーダーレス＝境界や国境のない状態・あやふやなこと" },
+          // カタカナ語 ②（1〜17）
+          { id: "h18", q: "色即是空は仏教の（ ①テーゼ ②アンチテーゼ ）として有名である。", c1: "テーゼ", c2: "アンチテーゼ", ans: 1, hint: "①テーゼ＝最初の命題・綱領 ／ ②アンチテーゼ＝ある命題主張に対立する命題主張・反定立" },
+          { id: "h19", q: "（ ①バーチャルリアリティー ②リアリティー ）の技術を活用した娯楽施設。", c1: "バーチャルリアリティー", c2: "リアリティー", ans: 1, hint: "①バーチャルリアリティー＝仮想現実 ／ ②リアリティー＝真実性・現実感" },
+          { id: "h20", q: "青春の挫折を（ ①モノクローム ②グロテスク ）なまでに描いた作品。", c1: "モノクローム", c2: "グロテスク", ans: 2, hint: "①モノクローム＝単彩画・白黒の写真や映画 ／ ②グロテスク＝異様なさま・不気味なさま・怪奇なさま" },
+          { id: "h21", q: "睡眠の（ ①メカニズム ②メタレベル ）を脳波によって解き明かす。", c1: "メカニズム", c2: "メタレベル", ans: 1, hint: "①メカニズム＝機械装置・機構・組織 ／ ②メタレベル＝より上位の次元・超越的な次元" },
+          { id: "h22", q: "国中の資産が（ ①ブルジョア ②プロレタリア ）階級の手に握られている。", c1: "ブルジョア", c2: "プロレタリア", ans: 1, hint: "①ブルジョア＝資本家・金持ち ／ ②プロレタリア＝無産者・労働者" },
+          { id: "h23", q: "駅舎は民話をモチーフにした（ ①ユニバーサル ②ユニーク ）なものだ。", c1: "ユニバーサル", c2: "ユニーク", ans: 2, hint: "①ユニバーサル＝普遍的・世界的 ／ ②ユニーク＝独特なさま・独自なさま" },
+          { id: "h24", q: "私小説的（ ①リアリズム ②リリシズム ）を離れて空想の世界に遊ぶ。", c1: "リアリズム", c2: "リリシズム", ans: 2, hint: "①リアリズム＝現実主義・写実主義 ／ ②リリシズム＝叙情主義・叙情詩的なおもむきや味わい" },
+          { id: "h25", q: "世界の始まりに（ ①プレゼンス ②ロゴス ）と神がすでに存在した。", c1: "プレゼンス", c2: "ロゴス", ans: 2, hint: "①プレゼンス＝存在感・影響力 ／ ②ロゴス＝言葉・理性・論理" },
+          { id: "h26", q: "ほとばしるような（ ①バイブル ②パトス ）が物語全体に溢れている。", c1: "バイブル", c2: "パトス", ans: 2, hint: "①バイブル＝キリスト教の聖典・聖書 ／ ②パトス＝情念" },
+          { id: "h27", q: "（ ①ロジック ②レトリック ）に習熟すれば達意の文章が書ける。", c1: "ロジック", c2: "レトリック", ans: 2, hint: "①ロジック＝論理・論理学 ／ ②レトリック＝修辞（言葉を効果的に使うこと）" },
+          { id: "h28", q: "AIで気候変動の（ ①シミュレーション ②エスカレーション ）を行う。", c1: "シミュレーション", c2: "エスカレーション", ans: 1, hint: "①シミュレーション＝模擬実験 ／ ②エスカレーション＝段階的な拡大" },
+          { id: "h29", q: "判官贔屓は日本人に共通の（ ①モダニティー ②メンタリティー ）だ。", c1: "モダニティー", c2: "メンタリティー", ans: 2, hint: "①モダニティー＝現代性 ／ ②メンタリティー＝精神構造・心的傾向" },
+          { id: "h30", q: "イソップ物語には多くの（ ①アレゴリー ②カテゴリー ）が含まれている。", c1: "アレゴリー", c2: "カテゴリー", ans: 1, hint: "①アレゴリー＝寓喩・たとえ話 ／ ②カテゴリー＝範疇（物事の内容による分類）" },
+          { id: "h31", q: "情報化社会では（ ①フロンティア ②メディア ）が大きな影響力を持つ。", c1: "フロンティア", c2: "メディア", ans: 2, hint: "①フロンティア＝辺境・最前線 ／ ②メディア＝手段・媒介物（特に情報媒体）" },
+          { id: "h32", q: "知らない単語は（ ①コンテクスト ②コンセンサス ）から判断する。", c1: "コンテクスト", c2: "コンセンサス", ans: 1, hint: "①コンテクスト＝文脈・脈絡 ／ ②コンセンサス＝意見の一致・合意" },
+          { id: "h33", q: "組織のあり方を羊の群れとの（ ①アパシー ②アナロジー ）で論じる。", c1: "アパシー", c2: "アナロジー", ans: 2, hint: "①アパシー＝無気力・無感動 ／ ②アナロジー＝類似・類推・相似" },
+          { id: "h34", q: "当然ながら神を冒瀆することは（ ①ダミー ②タブー ）とされている。", c1: "ダミー", c2: "タブー", ans: 2, hint: "①ダミー＝替え玉・人形・人体模型 ／ ②タブー＝禁忌・呪術的宗教的な禁制" },
+          // カタカナ語 ③（1〜17）
+          { id: "h35", q: "有産階級と（ ①プロテスタント ②プロレタリアート ）は対立する関係にある。", c1: "プロテスタント", c2: "プロレタリアート", ans: 2, hint: "①プロテスタント＝（キリスト教の）新教徒・新教 ／ ②プロレタリアート＝労働者階級・無産階級" },
+          { id: "h36", q: "資本主義とは異なる（ ①パースペクティブ ②オルタナティブ ）を追求する。", c1: "パースペクティブ", c2: "オルタナティブ", ans: 2, hint: "①パースペクティブ＝遠近法 ／ ②オルタナティブ＝代案・あることの代わりにとる方法" },
+          { id: "h37", q: "先行する名作の（ ①クオリティー ②パロディー ）を個人的に作り楽しむ。", c1: "クオリティー", c2: "パロディー", ans: 2, hint: "①クオリティー＝品質・性質 ／ ②パロディー＝もじり・風刺化した作品" },
+          { id: "h38", q: "（ ①オーソリティー ②マイノリティー ）の意見も尊重されて然るべきである。", c1: "オーソリティー", c2: "マイノリティー", ans: 2, hint: "①オーソリティー＝権威（者）・大家 ／ ②マイノリティー＝少数派・少数民族" },
+          { id: "h39", q: "性別役割分担に固執するのは（ ①スノビズム ②アナクロニズム ）だ。", c1: "スノビズム", c2: "アナクロニズム", ans: 2, hint: "①スノビズム＝俗物根性・紳士気取り ／ ②アナクロニズム＝時代錯誤（時代の風潮に逆行していること）" },
+          { id: "h40", q: "孤独の美化は（ ①マキャベリズム ②ナルシシズム ）への第一歩である。", c1: "マキャベリズム", c2: "ナルシシズム", ans: 2, hint: "①マキャベリズム＝手段を選ばないやり方 ／ ②ナルシシズム＝自己愛・自己陶酔・うぬぼれ" },
+          { id: "h41", q: "マーライオンはシンガポールの（ ①シグナル ②シンボル ）だ。", c1: "シグナル", c2: "シンボル", ans: 2, hint: "①シグナル＝合図・信号 ／ ②シンボル＝象徴（代表的なしるし）・記号" },
+          { id: "h42", q: "放水量を増減してダムの水位を（ ①コントロール ②フィードバック ）する。", c1: "コントロール", c2: "フィードバック", ans: 1, hint: "①コントロール＝制御・支配・調整 ／ ②フィードバック＝結果を原因に戻して反映させ、調整すること" },
+          { id: "h43", q: "成果を得るために少しは（ ①リスク ②モラル ）を冒す必要がある。", c1: "リスク", c2: "モラル", ans: 1, hint: "①リスク＝危険・冒険 ／ ②モラル＝道徳・倫理" },
+          { id: "h44", q: "時代によって必要とされる（ ①デモクラシー ②リテラシー ）は異なる。", c1: "デモクラシー", c2: "リテラシー", ans: 2, hint: "①デモクラシー＝民主主義 ／ ②リテラシー＝その時代を生きるために最低限必要とされる能力" },
+          { id: "h45", q: "近代における学問の（ ①パラフレーズ ②パラダイム ）を明確に提示する。", c1: "パラフレーズ", c2: "パラダイム", ans: 2, hint: "①パラフレーズ＝わかりやすく言い換えること ／ ②パラダイム＝ある時代を特徴づける理論的枠組み・範例" },
+          { id: "h46", q: "乳幼児の段階から（ ①エゴ ②エスプリ ）はすでに芽生えている。", c1: "エゴ", c2: "エスプリ", ans: 1, hint: "①エゴ＝自己・自我 ／ ②エスプリ＝機知（とっさに対応できる鋭い才知）" },
+          { id: "h47", q: "人体は微小な（ ①コスモポリタン ②コスモス ）と呼ぶことができる。", c1: "コスモポリタン", c2: "コスモス", ans: 2, hint: "①コスモポリタン＝世界市民・国際人 ／ ②コスモス＝秩序・整然とした宇宙" },
+          { id: "h48", q: "幸福の（ ①イズム ②イデア ）は本当の幸福を必ずしも規定しない。", c1: "イズム", c2: "イデア", ans: 2, hint: "①イズム＝主義・説 ／ ②イデア＝理念（根本的な考え方）・観念（思い浮かべたことや考えたこと）" },
+          { id: "h49", q: "二つの選択肢の間で（ ①ジレンマ ②トラウマ ）に陥っている。", c1: "ジレンマ", c2: "トラウマ", ans: 1, hint: "①ジレンマ＝板挟み（どちらとも決めかねること） ／ ②トラウマ＝精神的外傷（恐怖やショックなどにより精神に受けた傷）" },
+          { id: "h50", q: "問題解決のために国際的で（ ①マクロ ②マイナー ）な視点が必要だ。", c1: "マクロ", c2: "マイナー", ans: 1, hint: "①マクロ＝巨視的・大きい ／ ②マイナー＝規模や重要度が小さい・あまり知られていない" },
+          { id: "h51", q: "今日の政治状況は（ ①ディスタンス ②カオス ）と呼ぶにふさわしい。", c1: "ディスタンス", c2: "カオス", ans: 2, hint: "①ディスタンス＝距離・間隔 ／ ②カオス＝混沌（物事の区別などがはっきりしないさま）・無秩序" }
         ]
       }
     ];
 
-    let decks = JSON.parse(localStorage.getItem(KEY_DECKS) || "null") || JSON.parse(JSON.stringify(DEFAULT_DECKS));
-    let cfg = JSON.parse(localStorage.getItem(KEY_CFG) || "null") || {
-      sec: 12,
-      count: 10,
-      sound: true,
-      editDeckId: decks[0].id
-    };
+    let cfg = Object.assign(
+      { sec: 12, count: 10, sound: true, skipPrev: false, viewDeckId: "juyogo" },
+      JSON.parse(localStorage.getItem(KEY_CFG) || "{}")
+    );
     let lastHistory = JSON.parse(localStorage.getItem(KEY_HIST) || "[]");
+    let seenIds = JSON.parse(localStorage.getItem(KEY_SEEN) || "[]");
 
     let game = null;
     let timer = null;
     let audioCtx = null;
 
     function saveAll() {
-      localStorage.setItem(KEY_DECKS, JSON.stringify(decks));
       localStorage.setItem(KEY_CFG, JSON.stringify(cfg));
+      localStorage.setItem(KEY_SEEN, JSON.stringify(seenIds));
     }
 
     function getDeckById(id) {
-      return decks.find(d => d.id === id) || decks[0];
+      return DECKS.find(d => d.id === id) || DECKS[0];
     }
 
     function playSe(ok) {
@@ -674,32 +659,45 @@
       document.getElementById("badgeJuyogo").textContent = `${j.items.length}問`;
       document.getElementById("badgeHyorong").textContent = `${h.items.length}問`;
       document.getElementById("histBadge").textContent = `${lastHistory.length}問`;
+
+      const skipBtn = document.getElementById("btnToggleSkipPrev");
+      const skipBadge = document.getElementById("skipPrevBadge");
+      skipBtn.classList.toggle("skip-prev-on", Boolean(cfg.skipPrev));
+      skipBadge.textContent = cfg.skipPrev ? "ON" : "OFF";
     }
 
     function startChoiceGame(deckIdOrCustomList, categoryLabel = "") {
       let pool = [];
       let label = categoryLabel;
+      const isCustom = Array.isArray(deckIdOrCustomList);
 
-      if (Array.isArray(deckIdOrCustomList)) {
+      if (isCustom) {
         pool = [...deckIdOrCustomList];
       } else {
         const deck = getDeckById(deckIdOrCustomList);
         pool = [...deck.items];
         label = deck.name;
+
+        if (cfg.skipPrev && seenIds.length > 0) {
+          const unseen = pool.filter(it => !seenIds.includes(it.id));
+          if (unseen.length > 0) {
+            pool = unseen;
+          } else {
+            seenIds = [];
+            saveAll();
+          }
+        }
       }
 
-      if (!pool.length) {
-        alert("この範囲に問題がありません。");
-        return;
-      }
+      if (!pool.length) return;
 
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
 
-      const qs = Array.isArray(deckIdOrCustomList) ? pool : pool.slice(0, cfg.count);
-      game = { qs, i: 0, combo: 0, locked: false, label, logs: [] };
+      const qs = isCustom ? pool : pool.slice(0, cfg.count);
+      game = { qs, i: 0, combo: 0, locked: false, label, logs: [], isCustom };
       showScreen("viewPlay");
       nextQ();
     }
@@ -760,6 +758,11 @@
       playSe(ok);
       game.combo = ok ? game.combo + 1 : 0;
 
+      if (it.id && !seenIds.includes(it.id)) {
+        seenIds.push(it.id);
+        saveAll();
+      }
+
       const btns = document.querySelectorAll("#choiceGrid .choice-btn");
       btns.forEach(b => {
         b.disabled = true;
@@ -773,6 +776,7 @@
       const reasonText = forcedReason || (ok ? "正解！" : "不正解");
 
       game.logs.push({
+        id: it.id || "",
         q: it.q,
         c1: it.c1,
         c2: it.c2,
@@ -825,35 +829,31 @@
     }
 
     function refreshScope() {
-      const sel = document.getElementById("scopeDeckSelect");
+      const sel = document.getElementById("viewDeckSelect");
       sel.innerHTML = "";
-      decks.forEach(d => {
+      DECKS.forEach(d => {
         const o = document.createElement("option");
         o.value = d.id;
-        o.textContent = `${d.name}（${d.items.length}問）`;
-        if (d.id === cfg.editDeckId) o.selected = true;
+        o.textContent = `${d.name}（全${d.items.length}問）`;
+        if (d.id === cfg.viewDeckId) o.selected = true;
         sel.appendChild(o);
       });
 
-      const d = getDeckById(cfg.editDeckId);
+      const d = getDeckById(cfg.viewDeckId);
+      document.getElementById("viewDeckCountText").textContent = `${d.name}：全 ${d.items.length} 問`;
+
       const list = document.getElementById("scopeItemsList");
       list.innerHTML = "";
       d.items.forEach((it, idx) => {
+        const ansLabel = Number(it.ans) === 1 ? `① ${it.c1}` : `② ${it.c2}`;
         const div = document.createElement("div");
         div.className = "list-item";
         div.innerHTML = `
           <div>
-            <strong>${it.q}</strong>
-            <div class="muted">答え：<span style="color:var(--cyan);font-weight:800;">${Number(it.ans) === 1 ? "① " + it.c1 : "② " + it.c2}</span>${it.hint ? " ｜ " + it.hint : ""}</div>
+            <strong>${idx + 1}. ${it.q}</strong>
+            <div class="muted">正解：<span style="color:var(--cyan);font-weight:800;">${ansLabel}</span>${it.hint ? " ｜ " + it.hint : ""}</div>
           </div>
-          <button class="btn btn-rose" data-del="${idx}">削除</button>
         `;
-        div.querySelector("[data-del]").onclick = () => {
-          d.items.splice(idx, 1);
-          saveAll();
-          refreshScope();
-          refreshMenu();
-        };
         list.appendChild(div);
       });
     }
@@ -886,6 +886,11 @@
 
     document.getElementById("btnStartJuyogo").onclick = () => startChoiceGame("juyogo");
     document.getElementById("btnStartHyorong").onclick = () => startChoiceGame("hyorong");
+    document.getElementById("btnToggleSkipPrev").onclick = () => {
+      cfg.skipPrev = !cfg.skipPrev;
+      saveAll();
+      refreshMenu();
+    };
     document.getElementById("btnMenuHistory").onclick = () => showScreen("viewHistory");
     document.getElementById("btnMenuScope").onclick = () => showScreen("viewScope");
     document.getElementById("btnQuitPlay").onclick = () => showScreen("viewMenu");
@@ -899,40 +904,18 @@
 
     document.getElementById("btnRetryAllHist").onclick = () => {
       if (!lastHistory.length) return;
-      startChoiceGame(lastHistory.map(x => ({ q: x.q, c1: x.c1, c2: x.c2, ans: x.ans, hint: x.hint, categoryLabel: x.categoryLabel })), "前回の復習");
+      startChoiceGame(lastHistory.map(x => ({ id: x.id, q: x.q, c1: x.c1, c2: x.c2, ans: x.ans, hint: x.hint, categoryLabel: x.categoryLabel })), "前回の復習");
     };
     document.getElementById("btnRetryMissHist").onclick = () => {
-      const miss = lastHistory.filter(x => !x.ok).map(x => ({ q: x.q, c1: x.c1, c2: x.c2, ans: x.ans, hint: x.hint, categoryLabel: x.categoryLabel }));
+      const miss = lastHistory.filter(x => !x.ok).map(x => ({ id: x.id, q: x.q, c1: x.c1, c2: x.c2, ans: x.ans, hint: x.hint, categoryLabel: x.categoryLabel }));
       if (!miss.length) { alert("ミスした問題はありません！"); return; }
       startChoiceGame(miss, "ミス問題復習");
     };
 
-    document.getElementById("scopeDeckSelect").onchange = e => {
-      cfg.editDeckId = e.target.value;
+    document.getElementById("viewDeckSelect").onchange = e => {
+      cfg.viewDeckId = e.target.value;
       saveAll();
       refreshScope();
-    };
-    document.getElementById("btnAddBulk").onclick = () => {
-      const rows = document.getElementById("bulkText").value
-        .split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(Boolean)
-        .map(l => {
-          const p = l.split(/[,、\t]/).map(s => s.trim());
-          if (p.length < 4) return null;
-          const ansNum = Number(p[3]) === 2 ? 2 : 1;
-          return { q: p[0], c1: p[1], c2: p[2], ans: ansNum, hint: p.slice(4).join(" ") };
-        })
-        .filter(Boolean);
-      if (!rows.length) {
-        alert("「問題文, ①の語句, ②の語句, 正解番号(1または2), 解説」の形式で入力してください。");
-        return;
-      }
-      getDeckById(cfg.editDeckId).items.push(...rows);
-      document.getElementById("bulkText").value = "";
-      saveAll();
-      refreshScope();
-      refreshMenu();
     };
 
     refreshMenu();
