@@ -333,11 +333,11 @@
       min-height: 1.2em;
     }
 
-    /* 広めの手書きボード */
+    /* 手書きボード */
     .board-wrap {
       position: relative;
       width: 100%;
-      height: 280px;
+      height: 270px;
       background: #090f20;
       border: 2px solid rgba(56, 189, 248, 0.65);
       border-radius: var(--radius-lg);
@@ -437,6 +437,24 @@
       color: #fecdd3;
     }
 
+    .explain-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--ink-1);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .explain-answer {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+
     .verdict-box {
       margin-top: 10px;
       padding: 12px 14px;
@@ -456,13 +474,6 @@
       background: rgba(244, 63, 94, 0.18);
       border: 1px solid rgba(244, 63, 94, 0.45);
       color: #fda4af;
-    }
-
-    .explain-text {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink-1);
     }
 
     .list-box {
@@ -503,7 +514,7 @@
       </div>
 
       <div class="title-area">
-        <div class="edition-tag">二学期末版・AI手書き＆選択</div>
+        <div class="edition-tag">二学期末版・自己判定＆選択</div>
         <div class="title-kanji">漢字で</div>
         <div class="title-went">went!!</div>
       </div>
@@ -550,9 +561,9 @@
 
       <label for="setSec">1問の制限時間</label>
       <select id="setSec">
-        <option value="15">15秒（スピード）</option>
-        <option value="25" selected>25秒（標準）</option>
-        <option value="40">40秒（じっくり）</option>
+        <option value="12">12秒（スピード）</option>
+        <option value="20" selected>20秒（標準）</option>
+        <option value="35">35秒（じっくり）</option>
         <option value="999">制限時間なし（勉強モード）</option>
       </select>
 
@@ -605,14 +616,15 @@
           <button id="btnUndoStroke" type="button" class="btn">↩ 1画戻す</button>
           <button id="btnClearBoard" type="button" class="btn btn-rose">全消去</button>
           <button id="btnShowHintBoard" type="button" class="btn">💡 ヒント</button>
-          <button id="btnJudgeNow" type="button" class="btn btn-emerald">✨ 解答する（AI判定）</button>
+          <button id="btnShowExplanation" type="button" class="btn btn-primary">📖 解説を見る</button>
           <button id="btnPassBoard" type="button" class="btn">⏭ パス</button>
         </div>
 
-        <div id="manualOverrideRow" class="btn-row hidden">
-          <button id="btnNextQuestion" type="button" class="btn btn-primary">次の問題へ →</button>
-          <button id="btnMarkCorrect" type="button" class="btn btn-emerald">⭕ 正解にする</button>
-          <button id="btnMarkWrong" type="button" class="btn btn-rose">❌ 不正解にする</button>
+        <div id="explainBox" class="explain-box hidden"></div>
+
+        <div id="selfJudgeRow" class="btn-row hidden">
+          <button id="btnMarkCorrect" type="button" class="btn btn-emerald">⭕ 正解</button>
+          <button id="btnMarkWrong" type="button" class="btn btn-rose">❌ 不正解</button>
         </div>
       </div>
 
@@ -658,13 +670,9 @@
   </div>
 
   <script>
-    // 手元テスト用：ここにGemini APIキーを入れるとAI正誤判定＆解説が動きます
-    const GEMINI_API_KEY = "";
-    const GEMINI_MODEL = "gemini-2.5-flash";
-
-    const KEY_HIST = "kanji_went_v9_hist";
-    const KEY_SEEN = "kanji_went_v9_seen";
-    const KEY_CFG = "kanji_went_v9_cfg";
+    const KEY_HIST = "kanji_went_v10_hist";
+    const KEY_SEEN = "kanji_went_v10_seen";
+    const KEY_CFG = "kanji_went_v10_cfg";
 
     const DECKS = [
       {
@@ -844,7 +852,7 @@
     ];
 
     let cfg = Object.assign(
-      { sec: 25, count: 10, sound: true, skipPrev: false, answerMode: "board", viewDeckId: "juyogo" },
+      { sec: 20, count: 10, sound: true, skipPrev: false, answerMode: "board", viewDeckId: "juyogo" },
       JSON.parse(localStorage.getItem(KEY_CFG) || "{}")
     );
     let lastHistory = JSON.parse(localStorage.getItem(KEY_HIST) || "[]");
@@ -963,115 +971,6 @@
     canvas.addEventListener("pointerup", finishStroke);
     canvas.addEventListener("pointercancel", finishStroke);
 
-    function exportBoardImageForAI() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const temp = document.createElement("canvas");
-      temp.width = Math.max(240, Math.floor(rect.width));
-      temp.height = Math.max(160, Math.floor(rect.height));
-      const tctx = temp.getContext("2d");
-
-      tctx.fillStyle = "#ffffff";
-      tctx.fillRect(0, 0, temp.width, temp.height);
-
-      tctx.lineCap = "round";
-      tctx.lineJoin = "round";
-      tctx.strokeStyle = "#000000";
-      tctx.lineWidth = 8;
-
-      for (const st of strokes) {
-        if (!st.length) continue;
-        tctx.beginPath();
-        tctx.moveTo(st[0].x, st[0].y);
-        for (let i = 1; i < st.length; i++) {
-          tctx.lineTo(st[i].x, st[i].y);
-        }
-        tctx.stroke();
-      }
-
-      const dataUrl = temp.toDataURL("image/png");
-      return dataUrl.split(",")[1];
-    }
-
-    function fallbackStrokeCheck(ansStr) {
-      const charCount = (ansStr || "").trim().length || 1;
-      const totalPoints = strokes.reduce((acc, s) => acc + s.length, 0);
-      const ok = strokes.length >= (charCount === 1 ? 2 : 3) && totalPoints >= charCount * 12;
-      return {
-        ok,
-        readText: ok ? `${strokes.length}画の手書き` : "文字が少なめ",
-        explanation: ok
-          ? `手書きを確認しました。正解は「${ansStr}」です。`
-          : `画数が少ないか未記入のようです。正解は「${ansStr}」です。`
-      };
-    }
-
-    async function judgeWithGeminiAI(it, correctKanji) {
-      if (!GEMINI_API_KEY || GEMINI_API_KEY.trim() === "") {
-        return {
-          ...fallbackStrokeCheck(correctKanji),
-          note: "（APIキー未設定のため簡易チェックを表示中）"
-        };
-      }
-
-      if (strokes.length === 0) {
-        return {
-          ok: false,
-          readText: "未記入",
-          explanation: `ボードに文字が書かれていません。正解は「${correctKanji}」です。`,
-          note: ""
-        };
-      }
-
-      const base64Png = exportBoardImageForAI();
-      const prompt = [
-        "あなたは日本語・漢字テストの採点AIです。",
-        "画像に手書きされた文字を読み取り、出題の解答として正しいか判定してください。",
-        `問題文: ${it.q}`,
-        `読み: ${it.kana || ""}`,
-        `正解の表記: ${correctKanji}`,
-        `参考の意味: ${it.hint || ""}`,
-        "多少の手書きのクセやバランス崩れは寛容に見て、正解の漢字（または妥当な同音異字・表記）として判別できれば ok: true にしてください。",
-        "必ず次のJSON形式のみを返してください（Markdownの ``` は不要）:",
-        '{"ok": trueまたはfalse, "readText": "読み取った文字", "explanation": "中学生・高校生向けに1〜2文の簡潔な解説"}'
-      ].join("\n");
-
-      const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                { text: prompt },
-                { inlineData: { mimeType: "image/png", data: base64Png } }
-              ]
-            }
-          ],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: "application/json"
-          }
-        })
-      });
-
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status}`);
-      }
-
-      const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-      const parsed = JSON.parse(rawText);
-
-      return {
-        ok: Boolean(parsed.ok),
-        readText: String(parsed.readText || "判別不能"),
-        explanation: String(parsed.explanation || `正解は「${correctKanji}」です。`),
-        note: ""
-      };
-    }
-
     function showScreen(id) {
       clearInterval(timer);
       ["viewMenu", "viewSettings", "viewPlay", "viewHistory", "viewScope"].forEach(v => {
@@ -1137,7 +1036,7 @@
         i: 0,
         combo: 0,
         locked: false,
-        judging: false,
+        explanationShown: false,
         label,
         mode: cfg.answerMode,
         logs: [],
@@ -1153,7 +1052,7 @@
       const it = game.qs[game.i];
       const correctKanji = getCorrectKanji(it);
       game.locked = false;
-      game.judging = false;
+      game.explanationShown = false;
 
       document.getElementById("playProgress").textContent = `${game.i + 1} / ${game.qs.length}`;
       document.getElementById("playCombo").textContent = `🔥 ${game.combo}`;
@@ -1164,6 +1063,10 @@
       const vb = document.getElementById("playVerdict");
       vb.className = "verdict-box hidden";
       vb.textContent = "";
+
+      const explainBox = document.getElementById("explainBox");
+      explainBox.classList.add("hidden");
+      explainBox.innerHTML = "";
 
       const boardArea = document.getElementById("boardArea");
       const choiceArea = document.getElementById("choiceArea");
@@ -1181,9 +1084,7 @@
         currentStroke = null;
         requestAnimationFrame(resizeBoard);
 
-        document.getElementById("btnJudgeNow").disabled = false;
-        document.getElementById("btnPassBoard").disabled = false;
-        document.getElementById("manualOverrideRow").classList.add("hidden");
+        document.getElementById("selfJudgeRow").classList.add("hidden");
       } else {
         boardArea.classList.add("hidden");
         choiceArea.classList.remove("hidden");
@@ -1215,76 +1116,39 @@
           bar.style.width = `${(left / cfg.sec) * 100}%`;
           if (left <= 0) {
             clearInterval(timer);
-            if (game.mode === "board") handleBoardAnswer(true);
+            if (game.mode === "board") revealBoardExplanation(true);
             else pickChoice(null, "時間切れ");
           }
         }, 70);
       }
     }
 
-    async function handleBoardAnswer(isPass = false) {
-      if (!game || game.mode !== "board" || game.locked || game.judging) return;
-      game.judging = true;
+    function revealBoardExplanation(isPass = false) {
+      if (!game || game.mode !== "board" || game.locked) return;
       clearInterval(timer);
-
-      document.getElementById("btnJudgeNow").disabled = true;
-      document.getElementById("btnPassBoard").disabled = true;
+      game.explanationShown = true;
 
       const it = game.qs[game.i];
       const correctKanji = getCorrectKanji(it);
-      const vb = document.getElementById("playVerdict");
+      const explainBox = document.getElementById("explainBox");
 
-      if (isPass) {
-        game.locked = true;
-        game.judging = false;
-        game._pendingResult = false;
-        game._pendingReadText = "パス";
-        game._pendingExplanation = it.hint || `正解は「${correctKanji}」です。`;
-        playSe(false);
-
-        vb.className = "verdict-box ng";
-        vb.innerHTML = `
-          <div>⏭ パス ／ 正解：<strong>${correctKanji}</strong>${it.kana ? `（${it.kana}）` : ""}</div>
-          <div class="explain-text">${game._pendingExplanation}</div>
-        `;
-        document.getElementById("manualOverrideRow").classList.remove("hidden");
-        return;
-      }
-
-      vb.className = "verdict-box ok";
-      vb.innerHTML = `<div>✨ AIが書いた漢字を判定中...</div>`;
-
-      let result;
-      try {
-        result = await judgeWithGeminiAI(it, correctKanji);
-      } catch (_) {
-        result = {
-          ...fallbackStrokeCheck(correctKanji),
-          note: "（AI通信に失敗したため簡易チェックを表示中）"
-        };
-      }
-
-      game.locked = true;
-      game.judging = false;
-      game._pendingResult = Boolean(result.ok);
-      game._pendingReadText = result.readText;
-      game._pendingExplanation = result.explanation;
-
-      playSe(result.ok);
-
-      vb.className = `verdict-box ${result.ok ? "ok" : "ng"}`;
-      vb.innerHTML = `
-        <div>${result.ok ? "⭕ 正解！" : "❌ 不正解"} ／ 読み取り：<strong>${result.readText}</strong> ／ 正解：<strong>${correctKanji}</strong></div>
-        <div class="explain-text">${result.explanation}</div>
-        ${result.note ? `<div class="muted" style="margin-top:4px;">${result.note}</div>` : ""}
+      explainBox.classList.remove("hidden");
+      explainBox.innerHTML = `
+        <div class="explain-answer">${isPass ? "⏭ パス ／ " : ""}正解：${correctKanji}${it.kana ? `（${it.kana}）` : ""}</div>
+        <div>${it.hint ? `解説・意味：${it.hint}` : "自分の書いた漢字と正解を見比べて、⭕か❌を押してください。"}</div>
       `;
 
-      document.getElementById("manualOverrideRow").classList.remove("hidden");
+      document.getElementById("selfJudgeRow").classList.remove("hidden");
     }
 
     function finalizeBoardQuestion(finalOk) {
+      if (!game || game.mode !== "board" || game.locked) return;
+      game.locked = true;
+      clearInterval(timer);
+
       const it = game.qs[game.i];
       const correctKanji = getCorrectKanji(it);
+      playSe(finalOk);
       game.combo = finalOk ? game.combo + 1 : 0;
 
       if (it.id && !seenIds.includes(it.id)) {
@@ -1300,8 +1164,8 @@
         c2: it.c2,
         ans: Number(it.ans),
         ansWord: correctKanji,
-        pickedWord: game._pendingReadText ? `AI判定：${game._pendingReadText}` : "ボード解答",
-        hint: game._pendingExplanation || it.hint || "",
+        pickedWord: finalOk ? "自己判定：正解" : "自己判定：不正解",
+        hint: it.hint || "",
         categoryLabel: it.categoryLabel || game.label,
         ok: finalOk
       });
@@ -1362,7 +1226,7 @@
       vb.className = `verdict-box ${ok ? "ok" : "ng"}`;
       vb.innerHTML = `
         <div>${reasonText} ／ 正解：<strong>${ansWord}</strong></div>
-        ${it.hint ? `<div class="explain-text">${it.hint}</div>` : ""}
+        ${it.hint ? `<div style="font-size:0.82rem; margin-top:4px; font-weight:600;">${it.hint}</div>` : ""}
       `;
 
       setTimeout(() => {
@@ -1476,12 +1340,12 @@
     document.getElementById("btnQuitPlay").onclick = () => showScreen("viewMenu");
 
     document.getElementById("btnUndoStroke").onclick = () => {
-      if (!game || game.locked || game.judging) return;
+      if (!game || game.locked) return;
       strokes.pop();
       redrawBoard();
     };
     document.getElementById("btnClearBoard").onclick = () => {
-      if (!game || game.locked || game.judging) return;
+      if (!game || game.locked) return;
       strokes = [];
       redrawBoard();
     };
@@ -1491,9 +1355,8 @@
       const ans = getCorrectKanji(it);
       document.getElementById("qHint").textContent = it.hint ? `💡 ${it.hint}（${ans.length}文字）` : `💡 ${ans.length}文字の漢字`;
     };
-    document.getElementById("btnJudgeNow").onclick = () => handleBoardAnswer(false);
-    document.getElementById("btnPassBoard").onclick = () => handleBoardAnswer(true);
-    document.getElementById("btnNextQuestion").onclick = () => finalizeBoardQuestion(Boolean(game._pendingResult));
+    document.getElementById("btnShowExplanation").onclick = () => revealBoardExplanation(false);
+    document.getElementById("btnPassBoard").onclick = () => revealBoardExplanation(true);
     document.getElementById("btnMarkCorrect").onclick = () => finalizeBoardQuestion(true);
     document.getElementById("btnMarkWrong").onclick = () => finalizeBoardQuestion(false);
 
