@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>マイ出題範囲でWENT！｜勉強＆クイズゲーム</title>
+  <style>
+    :root {
+      --bg-dark: #090d1a;
+      --bg-card: #12192e;
+      --bg-card-2: #192340;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --good: #22c55e;
+      --bad: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 62%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 26, 0.8);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span.badge {
+      font-size: 0.7rem;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      color: #061021;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+      border: none;
+    }
+
+    button.amber {
+      background: linear-gradient(135deg, var(--accent-2), #ea580c);
+      color: #fff;
+      border: none;
+    }
+
+    button.good {
+      background: linear-gradient(135deg, var(--good), #15803d);
+      color: #fff;
+      border: none;
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .panel {
+      background: rgba(18, 25, 46, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: var(--bg-dark);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 150px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    /* クイズ画面 */
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--good), var(--accent-2), var(--bad));
+      transition: width 0.1s linear;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 20px 12px;
+      background: rgba(9, 13, 26, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .q-prompt {
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      margin: 6px 0;
+    }
+
+    .q-hint {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      min-height: 1.4em;
+      margin-top: 6px;
+    }
+
+    .answer-display {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-dark);
+      border: 2px solid var(--accent);
+      min-height: 54px;
+      margin-bottom: 12px;
+    }
+
+    .feedback {
+      text-align: center;
+      min-height: 56px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .feedback.good {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .feedback.bad {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    /* ソフトキーボード */
+    .softkeys {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .softkey {
+      padding: 9px 2px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .softkey.wide {
+      grid-column: span 2;
+    }
+
+    /* リスト・復習 */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .softkeys {
+        grid-template-columns: repeat(7, 1fr);
+      }
+      .softkey.wide {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>⚡ マイ出題範囲でWENT</span>
+      <span class="badge">STUDY + GAME</span>
+    </div>
+    <div class="top-actions">
+      <button id="btnNavPlay" class="primary">遊ぶ・解く</button>
+      <button id="btnNavEdit">出題範囲を編集</button>
+      <button id="btnSound" title="効果音切替">🔊 ON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- スタート＆設定画面 -->
+    <section id="viewSetup" class="panel">
+      <h1>自分の出題範囲で挑戦！</h1>
+      <p class="muted">
+        登録した出題範囲から問題が出題されます。キーボード入力（ローマ字→ひらがな自動変換／そのまま文字入力もOK）または画面のキーで素早く解答しましょう。
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label for="deckSelect">出題セット（単元・範囲）</label>
+          <select id="deckSelect"></select>
+        </div>
+        <div>
+          <label for="modeSelect">出題モード</label>
+          <select id="modeSelect">
+            <option value="random10">ランダム10問（タイムアタック）</option>
+            <option value="all">全問クリア挑戦</option>
+            <option value="weak">苦手克服モード（間違えた問題のみ）</option>
+          </select>
+        </div>
+        <div>
+          <label for="secSelect">1問あたりの制限時間（秒）</label>
+          <select id="secSelect">
+            <option value="8">8秒（スピード重視）</option>
+            <option value="12" selected>12秒（標準）</option>
+            <option value="20">20秒（じっくり暗記）</option>
+            <option value="99">制限時間なし（勉強モード）</option>
+          </select>
+        </div>
+        <div>
+          <label>現在のセット情報</label>
+          <div id="deckStats" class="muted" style="padding-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:18px;">
+        <button id="btnStartGame" class="amber" style="padding:12px 22px; font-size:1rem;">▶ ゲーム開始</button>
+        <button id="btnOpenEditorQuick">✏️ 出題範囲を追加・変更する</button>
+      </div>
+    </section>
+
+    <!-- ゲーム・学習プレイ画面 -->
+    <section id="viewPlay" class="panel hidden">
+      <div class="hud">
+        <div id="hudProgress">第 1 / 10 問</div>
+        <div id="hudCombo">🔥 0 コンボ</div>
+        <div id="hudScore">スコア: 0</div>
+      </div>
+      <div class="timer-bar-wrap">
+        <div id="timerBar" class="timer-bar"></div>
+      </div>
+
+      <div class="question-box">
+        <div id="qTag" class="q-tag">出題</div>
+        <div id="qPrompt" class="q-prompt">---</div>
+        <div id="qHint" class="q-hint"></div>
+      </div>
+
+      <div id="answerDisplay" class="answer-display"></div>
+      <div id="feedbackBox" class="feedback hidden"></div>
+
+      <div class="row" style="justify-content:center; margin-bottom:10px;">
+        <button id="btnHint">💡 ヒント</button>
+        <button id="btnCheckAnswer" class="good">✓ 決定（Enter）</button>
+        <button id="btnPass">⏭ パス</button>
+        <button id="btnBackspace">⌫ 1文字消す</button>
+        <button id="btnClear" class="danger">クリア</button>
+        <button id="btnQuitGame">中断</button>
+      </div>
+
+      <div id="softkeys" class="softkeys"></div>
+    </section>
+
+    <!-- リザルト画面 -->
+    <section id="viewResult" class="panel hidden">
+      <h2>結果発表！</h2>
+      <p id="resultSummary" class="muted"></p>
+
+      <div class="row" style="margin:14px 0;">
+        <button id="btnRetryAll" class="primary">もう一度挑戦</button>
+        <button id="btnRetryMistakes" class="amber">苦手・ミス問題だけ復習</button>
+        <button id="btnBackSetup">設定に戻る</button>
+      </div>
+
+      <h3>今回の解答ログ＆解説</h3>
+      <div id="resultList" class="item-list"></div>
+    </section>
+
+    <!-- 出題範囲 作成・編集画面 -->
+    <section id="viewEdit" class="panel hidden">
+      <h2>出題範囲の作成・編集</h2>
+      <p class="muted">
+        出題範囲を自由に作れます。AIなどに作ってもらったリストをそのまま貼り付けて一括追加することも可能です。
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label for="editDeckSelect">編集するセット</label>
+          <select id="editDeckSelect"></select>
+        </div>
+        <div>
+          <label for="editDeckName">セット名</label>
+          <div class="row">
+            <input id="editDeckName" type="text" placeholder="例：テスト範囲 歴史・漢字" />
+            <button id="btnSaveDeckName">名前保存</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="btnNewDeck" class="primary">＋ 新しいセットを作る</button>
+        <button id="btnDeleteDeck" class="danger">このセットを削除</button>
+        <button id="btnExportJson">JSONコピー</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+      <h3>テキスト一括追加（コピペで簡単登録）</h3>
+      <p class="muted">
+        1行につき <code>問題, 答え(ひらがな等), ヒント・解説(任意)</code> の形式で入力してください。<br />
+        ※ローマ字入力で答えたい場合は、答えを<b>ひらがな</b>にしておくとタイピングでも入力しやすくなります。
+      </p>
+      <textarea id="bulkInput" placeholder="例：
+薔薇, ばら, 棘のある赤い花
+忖度, そんたく, 他人の気持ちを推し量ること
+関ヶ原の戦い, せきがはらのたたかい, 1600年"></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button id="btnAddBulk" class="good">一括で問題を追加</button>
+        <button id="btnReplaceBulk" class="amber">この内容でセットを丸ごと置き換え</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+      <h3>登録中の問題一覧（<span id="editCount">0</span>問）</h3>
+      <div id="editProblemList" class="item-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "my_went_study_decks_v1";
+
+    const DEFAULT_DECKS = [
+      {
+        id: "deck-kanji-sample",
+        name: "難読漢字・四字熟語（サンプル）",
+        items: [
+          { q: "海月", a: "くらげ", hint: "ふわふわ漂う海の生き物", weak: false },
+          { q: "時雨", a: "しぐれ", hint: "秋から冬にかけて降ったりやんだりする雨", weak: false },
+          { q: "五月蠅い", a: "うるさい", hint: "漢字の由来は五月のハエが多い時期", weak: false },
+          { q: "一期一会", a: "いちごいちえ", hint: "一生に一度だけの出会い", weak: false },
+          { q: "紆余曲折", a: "うよきょくせつ", hint: "物事が入り組んでいて complicated な経過", weak: false },
+          { q: "青天の霹靂", a: "せいてんのへきれき", hint: "晴れた空に突然落ちる雷＝寝耳に水", weak: false }
+        ]
+      },
+      {
+        id: "deck-custom-starter",
+        name: "マイ出題範囲（ここに自分用を追加）",
+        items: [
+          { q: "聖徳太子が定めた十七条の憲法（何年？）", a: "604", hint: "飛鳥時代・604年", weak: false },
+          { q: "「本能寺の変」が起きた年", a: "1582", hint: "織田信長が明智光秀に討たれた年", weak: false }
+        ]
+      }
+    ];
+
+    // 簡易ローマ字→ひらがな変換テーブル
+    const ROMAJI_MAP = {
+      a:"あ", i:"い", u:"う", e:"え", o:"お",
+      ka:"か", ki:"き", ku:"く", ke:"け", ko:"こ",
+      sa:"さ", shi:"し", si:"し", su:"す", se:"せ", so:"そ",
+      ta:"た", chi:"ち", ti:"ち", tsu:"つ", tu:"つ", te:"て", to:"と",
+      na:"な", ni:"に", nu:"ぬ", ne:"ね", no:"の",
+      ha:"は", hi:"ひ", fu:"ふ", hu:"ふ", he:"へ", ho:"ほ",
+      ma:"ま", mi:"み", mu:"む", me:"め", mo:"も",
+      ya:"や", yu:"ゆ", yo:"よ",
+      ra:"ら", ri:"り", ru:"る", re:"れ", ro:"ろ",
+      wa:"わ", wo:"を", n_:"ん",
+      ga:"が", gi:"ぎ", gu:"ぐ", ge:"げ", go:"ご",
+      za:"ざ", ji:"じ", zi:"じ", zu:"ず", ze:"ぜ", zo:"ぞ",
+      da:"だ", di:"ぢ", du:"づ", de:"で", do:"ど",
+      ba:"ば", bi:"び", bu:"ぶ", be:"べ", bo:"ぼ",
+      pa:"ぱ", pi:"ぴ", pu:"ぷ", pe:"ぺ", po:"ぽ",
+      kya:"きゃ", kyu:"きゅ", kyo:"きょ",
+      sha:"しゃ", shu:"しゅ", sho:"しょ", sya:"しゃ", syu:"しゅ", syo:"しょ",
+      cha:"ちゃ", chu:"ちゅ", cho:"ちょ", cya:"ちゃ", cyu:"ちゅ", cyo:"ちょ",
+      nya:"にゃ", nyu:"にゅ", nyo:"にょ",
+      hya:"ひゃ", hyu:"ひゅ", hyo:"ひょ",
+      mya:"みゃ", myu:"みゅ", myo:"みょ",
+      rya:"りゃ", ryu:"りゅ", ryo:"りょ",
+      gya:"ぎゃ", gyu:"ぎゅ", gyo:"ぎょ",
+      ja:"じゃ", ju:"じゅ", jo:"じょ", jya:"じゃ", jyu:"じゅ", jyo:"じょ",
+      bya:"びゃ", byu:"びゅ", byo:"びょ",
+      pya:"ぴゃ", pyu:"ぴゅ", pyo:"ぴょ"
+    };
+
+    const SOFT_KEYS = [
+      "あ","い","う","え","お","か","き","く","け","こ",
+      "さ","し","す","せ","そ","た","ち","つ","て","と",
+      "な","に","ぬ","ね","の","は","ひ","ふ","へ","ほ",
+      "ま","み","む","め","も","や","ゆ","よ","ら","り",
+      "る","れ","ろ","わ","を","ん","ゃ","ゅ","ょ","っ",
+      "が","ぎ","ぐ","げ","ご","ざ","じ","ず","ぜ","ぞ",
+      "だ","ぢ","づ","で","ど","ば","び","ぶ","べ","ぼ",
+      "ぱ","ぴ","ぷ","ぺ","ぽ","ー"
+    ];
+
+    let state = {
+      decks: loadDecks(),
+      currentDeckId: null,
+      editDeckId: null,
+      soundOn: true,
+      romajiBuf: "",
+      inputBuffer: "",
+      game: null,
+      timerId: null
+    };
+
+    state.currentDeckId = state.decks[0]?.id || null;
+    state.editDeckId = state.currentDeckId;
+
+    // Web Audio API 効果音
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === "good") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.22);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch (_) {}
+    }
+
+    function loadDecks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DECKS));
+    }
+
+    function saveDecks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.decks));
+    }
+
+    function getDeck(id) {
+      return state.decks.find(d => d.id === id) || state.decks[0];
+    }
+
+    function showView(viewId) {
+      ["viewSetup", "viewPlay", "viewResult", "viewEdit"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function renderSetup() {
+      const deckSel = document.getElementById("deckSelect");
+      deckSel.innerHTML = "";
+      state.decks.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = `${d.name}（${d.items.length}問）`;
+        if (d.id === state.currentDeckId) opt.selected = true;
+        deckSel.appendChild(opt);
+      });
+
+      const deck = getDeck(state.currentDeckId);
+      const weakCount = deck ? deck.items.filter(i => i.weak).length : 0;
+      document.getElementById("deckStats").textContent =
+        `全 ${deck ? deck.items.length : 0} 問 ／ 苦手マーク ${weakCount} 問`;
+    }
+
+    function renderSoftKeys() {
+      const wrap = document.getElementById("softkeys");
+      wrap.innerHTML = "";
+      SOFT_KEYS.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "softkey";
+        btn.textContent = ch;
+        btn.addEventListener("click", () => {
+          playTone("tap");
+          state.inputBuffer += ch;
+          updateAnswerDisplay();
+          checkAutoMatch();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function updateAnswerDisplay() {
+      const el = document.getElementById("answerDisplay");
+      el.textContent = state.inputBuffer + (state.romajiBuf ? `[${state.romajiBuf}]` : "");
+    }
+
+    function normalizeAns(str) {
+      return (str || "").trim().toLowerCase().replace(/\s+/g, "");
+    }
+
+    function checkAutoMatch() {
+      if (!state.game || state.game.locked) return;
+      const cur = state.game.questions[state.game.idx];
+      if (normalizeAns(state.inputBuffer) === normalizeAns(cur.a)) {
+        resolveQuestion(true, "正解！");
+      }
+    }
+
+    function startGame(overrideMode = null) {
+      const deck = getDeck(state.currentDeckId);
+      if (!deck || deck.items.length === 0) {
+        alert("このセットに問題がありません。出題範囲を編集して問題を追加してください。");
+        openEditor();
+        return;
+      }
+
+      const mode = overrideMode || document.getElementById("modeSelect").value;
+      const sec = Number(document.getElementById("secSelect").value);
+
+      let pool = [...deck.items];
+      if (mode === "weak") {
+        pool = pool.filter(item => item.weak);
+        if (pool.length === 0) {
+          alert("苦手マークが付いた問題がありません。通常出題で開始します。");
+          pool = [...deck.items];
+        }
+      }
+
+      // シャッフル
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const questions = mode === "random10" ? pool.slice(0, 10) : pool;
+
+      state.game = {
+        deckId: deck.id,
+        questions,
+        idx: 0,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        sec,
+        remaining: sec,
+        locked: false,
+        logs: []
+      };
+
+      showView("viewPlay");
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      clearInterval(state.timerId);
+      const g = state.game;
+      const q = g.questions[g.idx];
+      g.locked = false;
+      g.remaining = g.sec;
+      state.inputBuffer = "";
+      state.romajiBuf = "";
+
+      document.getElementById("hudProgress").textContent = `第 ${g.idx + 1} / ${g.questions.length} 問`;
+      document.getElementById("hudCombo").textContent = `🔥 ${g.combo} コンボ`;
+      document.getElementById("hudScore").textContent = `スコア: ${g.score}`;
+      document.getElementById("qTag").textContent = getDeck(g.deckId).name;
+      document.getElementById("qPrompt").textContent = q.q;
+      document.getElementById("qHint").textContent = "";
+      document.getElementById("feedbackBox").className = "feedback hidden";
+      document.getElementById("feedbackBox").textContent = "";
+      updateAnswerDisplay();
+
+      const bar = document.getElementById("timerBar");
+      bar.style.width = "100%";
+
+      if (g.sec < 90) {
+        const startTime = Date.now();
+        state.timerId = setInterval(() => {
+          const elapsed = (Date.now() - startTime) / 1000;
+          const left = Math.max(0, g.sec - elapsed);
+          bar.style.width = `${(left / g.sec) * 100}%`;
+          if (left <= 0) {
+            clearInterval(state.timerId);
+            resolveQuestion(false, "時間切れ！");
+          }
+        }, 80);
+      }
+    }
+
+    function resolveQuestion(isCorrect, reasonLabel) {
+      const g = state.game;
+      if (!g || g.locked) return;
+      g.locked = true;
+      clearInterval(state.timerId);
+
+      const q = g.questions[g.idx];
+      const deck = getDeck(g.deckId);
+      const origItem = deck?.items.find(it => it.q === q.q && it.a === q.a);
+
+      if (isCorrect) {
+        playTone("good");
+        g.combo += 1;
+        g.maxCombo = Math.max(g.maxCombo, g.combo);
+        const gained = 100 + Math.min(g.combo - 1, 10) * 20;
+        g.score += gained;
+        if (origItem) origItem.weak = false;
+      } else {
+        playTone("bad");
+        g.combo = 0;
+        if (origItem) origItem.weak = true;
+      }
+      saveDecks();
+
+      g.logs.push({
+        q: q.q,
+        correctAns: q.a,
+        userAns: state.inputBuffer || "（無回答）",
+        hint: q.hint || "",
+        isCorrect,
+        reasonLabel
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = `feedback ${isCorrect ? "good" : "bad"}`;
+      fb.innerHTML = `
+        <div>${reasonLabel}（正解：<strong>${q.a}</strong>）</div>
+        ${q.hint ? `<div style="font-size:0.84rem; font-weight:600;">💡 ${q.hint}</div>` : ""}
+      `;
+
+      setTimeout(() => {
+        g.idx += 1;
+        if (g.idx < g.questions.length) {
+          loadQuestion();
+        } else {
+          finishGame();
+        }
+      }, isCorrect ? 1050 : 1850);
+    }
+
+    function finishGame() {
+      clearInterval(state.timerId);
+      const g = state.game;
+      const correctCount = g.logs.filter(l => l.isCorrect).length;
+
+      showView("viewResult");
+      document.getElementById("resultSummary").textContent =
+        `正解数：${correctCount} / ${g.questions.length} 問 ｜ スコア：${g.score} 点 ｜ 最大コンボ：${g.maxCombo}`;
+
+      const list = document.getElementById("resultList");
+      list.innerHTML = "";
+      g.logs.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div>
+            <strong>${item.q}</strong> → <span style="color:#7dd3fc; font-weight:800;">${item.correctAns}</span>
+            <div class="muted" style="font-size:0.8rem;">あなたの入力：${item.userAns}${item.hint ? ` ／ ${item.hint}` : ""}</div>
+          </div>
+          <span class="pill" style="background:${item.isCorrect ? "rgba(34,197,94,0.2)" : "rgba(239,68,68,0.2)"}; color:${item.isCorrect ? "#86efac" : "#fca5a5"};">
+            ${item.isCorrect ? "正解" : item.reasonLabel}
+          </span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // キーボード入力ハンドラ
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("viewPlay").classList.contains("hidden")) return;
+      if (!state.game || state.game.locked) return;
+
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (state.romajiBuf === "n") {
+          state.inputBuffer += "ん";
+          state.romajiBuf = "";
+        }
+        const cur = state.game.questions[state.game.idx];
+        const ok = normalizeAns(state.inputBuffer) === normalizeAns(cur.a);
+        resolveQuestion(ok, ok ? "正解！" : "不正解！");
+        return;
+      }
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (state.romajiBuf.length > 0) {
+          state.romajiBuf = state.romajiBuf.slice(0, -1);
+        } else {
+          state.inputBuffer = state.inputBuffer.slice(0, -1);
+        }
+        updateAnswerDisplay();
+        return;
+      }
+
+      // 数字や記号・日本語直接入力
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const ch = e.key.toLowerCase();
+        if (/[0-9]/.test(ch)) {
+          state.inputBuffer += ch;
+          updateAnswerDisplay();
+          checkAutoMatch();
+          return;
+        }
+        if (/^[a-z\-]$/.test(ch)) {
+          handleRomajiKey(ch);
+          return;
+        }
+        // ひらがな・カタカナ・その他直接入力
+        state.inputBuffer += e.key;
+        updateAnswerDisplay();
+        checkAutoMatch();
+      }
+    });
+
+    function handleRomajiKey(ch) {
+      if (ch === "-") {
+        state.inputBuffer += "ー";
+        updateAnswerDisplay();
+        checkAutoMatch();
+        return;
+      }
+
+      // 前の 'n' が母音や 'y' 以外で確定する場合
+      if (state.romajiBuf === "n" && !["a","i","u","e","o","y"].includes(ch)) {
+        state.inputBuffer += "ん";
+        state.romajiBuf = "";
+      }
+
+      state.romajiBuf += ch;
+
+      // 促音（っ）判定：同じ子音が連続（nnは除く）
+      if (
+        state.romajiBuf.length >= 2 &&
+        state.romajiBuf[state.romajiBuf.length - 1] === state.romajiBuf[state.romajiBuf.length - 2] &&
+        !/[aiueon]/.test(ch)
+      ) {
+        state.inputBuffer += "っ";
+        state.romajiBuf = ch;
+        updateAnswerDisplay();
+        return;
+      }
+
+      if (ROMAJI_MAP[state.romajiBuf]) {
+        state.inputBuffer += ROMAJI_MAP[state.romajiBuf];
+        state.romajiBuf = "";
+      } else if (state.romajiBuf.length >= 4) {
+        state.romajiBuf = ch;
+      }
+
+      updateAnswerDisplay();
+      checkAutoMatch();
+    }
+
+    // 編集画面
+    function openEditor() {
+      showView("viewEdit");
+      renderEditor();
+    }
+
+    function renderEditor() {
+      const sel = document.getElementById("editDeckSelect");
+      sel.innerHTML = "";
+      state.decks.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = `${d.name}（${d.items.length}問）`;
+        if (d.id === state.editDeckId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      const deck = getDeck(state.editDeckId);
+      state.editDeckId = deck.id;
+      document.getElementById("editDeckName").value = deck.name;
+      document.getElementById("editCount").textContent = deck.items.length;
+
+      const list = document.getElementById("editProblemList");
+      list.innerHTML = "";
+      deck.items.forEach((it, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div>
+            <strong>${it.q}</strong> → <span style="color:#7dd3fc;">${it.a}</span>
+            ${it.hint ? `<span class="muted">（${it.hint}）</span>` : ""}
+            ${it.weak ? `<span class="pill" style="color:#fca5a5;">苦手</span>` : ""}
+          </div>
+          <button class="danger" data-del="${idx}">削除</button>
+        `;
+        row.querySelector("[data-del]").addEventListener("click", () => {
+          deck.items.splice(idx, 1);
+          saveDecks();
+          renderEditor();
+          renderSetup();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function parseBulkText(text) {
+      return text
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split(/[,、\t]/).map(s => s.trim());
+          if (parts.length < 2) return null;
+          return {
+            q: parts[0],
+            a: parts[1],
+            hint: parts.slice(2).join(" ") || "",
+            weak: false
+          };
+        })
+        .filter(Boolean);
+    }
+
+    // イベント登録
+    document.getElementById("btnNavPlay").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      renderSetup();
+      showView("viewSetup");
+    });
+
+    document.getElementById("btnNavEdit").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      openEditor();
+    });
+
+    document.getElementById("btnOpenEditorQuick").addEventListener("click", openEditor);
+
+    document.getElementById("btnSound").addEventListener("click", (e) => {
+      state.soundOn = !state.soundOn;
+      e.currentTarget.textContent = state.soundOn ? "🔊 ON" : "🔇 OFF";
+    });
+
+    document.getElementById("deckSelect").addEventListener("change", (e) => {
+      state.currentDeckId = e.target.value;
+      renderSetup();
+    });
+
+    document.getElementById("btnStartGame").addEventListener("click", () => startGame());
+
+    document.getElementById("btnHint").addEventListener("click", () => {
+      if (!state.game) return;
+      const q = state.game.questions[state.game.idx];
+      document.getElementById("qHint").textContent =
+        q.hint ? `💡 ヒント：${q.hint}` : `💡 ヒント：最初の文字は「${q.a.slice(0, 1)}」（全${q.a.length}文字）`;
+    });
+
+    document.getElementById("btnCheckAnswer").addEventListener("click", () => {
+      if (!state.game || state.game.locked) return;
+      const cur = state.game.questions[state.game.idx];
+      const ok = normalizeAns(state.inputBuffer) === normalizeAns(cur.a);
+      resolveQuestion(ok, ok ? "正解！" : "不正解！");
+    });
+
+    document.getElementById("btnPass").addEventListener("click", () => {
+      if (!state.game || state.game.locked) return;
+      resolveQuestion(false, "パス！");
+    });
+
+    document.getElementById("btnBackspace").addEventListener("click", () => {
+      if (state.romajiBuf.length > 0) state.romajiBuf = state.romajiBuf.slice(0, -1);
+      else state.inputBuffer = state.inputBuffer.slice(0, -1);
+      updateAnswerDisplay();
+    });
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+      state.inputBuffer = "";
+      state.romajiBuf = "";
+      updateAnswerDisplay();
+    });
+
+    document.getElementById("btnQuitGame").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      renderSetup();
+      showView("viewSetup");
+    });
+
+    document.getElementById("btnRetryAll").addEventListener("click", () => startGame("all"));
+    document.getElementById("btnRetryMistakes").addEventListener("click", () => {
+      const mistakes = state.game?.logs.filter(l => !l.isCorrect) || [];
+      if (mistakes.length === 0) {
+        alert("今回は全問正解でした！");
+        return;
+      }
+      state.game = {
+        deckId: state.currentDeckId,
+        questions: mistakes.map(m => ({ q: m.q, a: m.correctAns, hint: m.hint, weak: true })),
+        idx: 0,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        sec: Number(document.getElementById("secSelect").value),
+        remaining: 12,
+        locked: false,
+        logs: []
+      };
+      showView("viewPlay");
+      loadQuestion();
+    });
+
+    document.getElementById("btnBackSetup").addEventListener("click", () => {
+      renderSetup();
+      showView("viewSetup");
+    });
+
+    document.getElementById("editDeckSelect").addEventListener("change", (e) => {
+      state.editDeckId = e.target.value;
+      renderEditor();
+    });
+
+    document.getElementById("btnSaveDeckName").addEventListener("click", () => {
+      const name = document.getElementById("editDeckName").value.trim();
+      if (!name) return;
+      const deck = getDeck(state.editDeckId);
+      deck.name = name;
+      saveDecks();
+      renderEditor();
+      renderSetup();
+    });
+
+    document.getElementById("btnNewDeck").addEventListener("click", () => {
+      const id = "deck-" + Date.now();
+      state.decks.push({
+        id,
+        name: `新しい出題セット ${state.decks.length + 1}`,
+        items: []
+      });
+      state.editDeckId = id;
+      state.currentDeckId = id;
+      saveDecks();
+      renderEditor();
+      renderSetup();
+    });
+
+    document.getElementById("btnDeleteDeck").addEventListener("click", () => {
+      if (state.decks.length <= 1) {
+        alert("最低1つのセットは必要です。");
+        return;
+      }
+      state.decks = state.decks.filter(d => d.id !== state.editDeckId);
+      state.editDeckId = state.decks[0].id;
+      state.currentDeckId = state.decks[0].id;
+      saveDecks();
+      renderEditor();
+      renderSetup();
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const deck = getDeck(state.editDeckId);
+      navigator.clipboard?.writeText(JSON.stringify(deck, null, 2));
+      alert("この出題セットのJSONをクリップボードにコピーしました！");
+    });
+
+    document.getElementById("btnAddBulk").addEventListener("click", () => {
+      const added = parseBulkText(document.getElementById("bulkInput").value);
+      if (added.length === 0) {
+        alert("「問題, 答え」の形式で1行以上入力してください。");
+        return;
+      }
+      const deck = getDeck(state.editDeckId);
+      deck.items.push(...added);
+      saveDecks();
+      document.getElementById("bulkInput").value = "";
+      renderEditor();
+      renderSetup();
+    });
+
+    document.getElementById("btnReplaceBulk").addEventListener("click", () => {
+      const parsed = parseBulkText(document.getElementById("bulkInput").value);
+      if (parsed.length === 0) {
+        alert("「問題, 答え」の形式で1行以上入力してください。");
+        return;
+      }
+      const deck = getDeck(state.editDeckId);
+      deck.items = parsed;
+      saveDecks();
+      document.getElementById("bulkInput").value = "";
+      renderEditor();
+      renderSetup();
+    });
+
+    // 初期化
+    renderSetup();
+    renderSoftKeys();
+  </script>
+</body>
+</html>
