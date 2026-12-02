@@ -57,7 +57,6 @@
       position: relative;
     }
 
-    /* メニュー上部（右上に「設定」配置） */
     .menu-top-bar {
       display: flex;
       justify-content: flex-end;
@@ -76,7 +75,6 @@
       cursor: pointer;
     }
 
-    /* タイトルロゴ（「漢字で went!!」） */
     .title-area {
       text-align: center;
       margin: 18px 0 28px;
@@ -116,7 +114,6 @@
       border-radius: 999px;
     }
 
-    /* メニュー縦3ボタン */
     .menu-stack {
       display: flex;
       flex-direction: column;
@@ -164,7 +161,6 @@
       border-radius: 999px;
     }
 
-    /* サブ画面ヘッダ */
     .sub-header {
       display: flex;
       align-items: center;
@@ -193,6 +189,11 @@
 
     .btn:active {
       transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -246,11 +247,28 @@
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 100px;
       line-height: 1.5;
     }
 
-    /* プレイ画面 */
+    .photo-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 9, 19, 0.65);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+    }
+
+    .photo-preview {
+      margin-top: 10px;
+      max-width: 100%;
+      max-height: 210px;
+      border-radius: 10px;
+      display: block;
+      object-fit: contain;
+      border: 1px solid var(--line);
+    }
+
     .hud {
       display: flex;
       justify-content: space-between;
@@ -378,7 +396,7 @@
 </head>
 <body>
   <div class="app-frame">
-    <!-- 1. メニュー画面（イラスト構成準拠） -->
+    <!-- 1. メニュー画面 -->
     <section id="viewMenu">
       <div class="menu-top-bar">
         <button id="btnOpenSettings" class="settings-btn">⚙️ 設定</button>
@@ -403,12 +421,12 @@
 
         <button id="btnMenuScope" class="menu-btn">
           <span>📚 出題範囲を設定</span>
-          <span class="menu-sub-tag">AI / 編集</span>
+          <span class="menu-sub-tag">写真 / AI / 編集</span>
         </button>
       </div>
     </section>
 
-    <!-- 2. 設定画面（右上「設定」から開く） -->
+    <!-- 2. 設定画面 -->
     <section id="viewSettings" class="hidden">
       <div class="sub-header">
         <h2 class="sub-title">⚙️ 設定</h2>
@@ -430,8 +448,8 @@
         <option value="999">全問</option>
       </select>
 
-      <label for="setApiKey">Gemini APIキー（AI問題生成用・任意）</label>
-      <input id="setApiKey" type="password" placeholder="AIza... （空欄でも内蔵問題で生成可能）" />
+      <label for="setApiKey">Gemini APIキー（写真＆AI問題作成に必要）</label>
+      <input id="setApiKey" type="password" placeholder="AIza..." />
 
       <div class="btn-row">
         <button id="btnSaveSettings" class="btn btn-primary">設定を保存</button>
@@ -471,7 +489,7 @@
       <div id="keypad" class="keypad"></div>
     </section>
 
-    <!-- 4. 前回の漢字（直近プレイの振り返り＆再挑戦） -->
+    <!-- 4. 前回の漢字 -->
     <section id="viewHistory" class="hidden">
       <div class="sub-header">
         <h2 class="sub-title">🕘 前回の漢字</h2>
@@ -485,7 +503,7 @@
       <div id="historyList" class="list-box"></div>
     </section>
 
-    <!-- 5. 出題範囲を設定（AI生成・セット切替・テキスト追加） -->
+    <!-- 5. 出題範囲を設定（写真から作成・AI生成・テキスト追加） -->
     <section id="viewScope" class="hidden">
       <div class="sub-header">
         <h2 class="sub-title">📚 出題範囲を設定</h2>
@@ -502,13 +520,27 @@
         <button id="btnNewScope" class="btn btn-primary">＋ 新規</button>
       </div>
 
-      <label for="aiTheme">✨ AIで出題範囲を作る（テーマ入力）</label>
-      <input id="aiTheme" type="text" placeholder="例：漢検2級の難読漢字／戦国時代／ことわざ" />
-      <div class="btn-row">
-        <button id="btnGenAi" class="btn btn-amber">🤖 AIで問題を追加</button>
-      </div>
-      <div id="aiLog" class="muted" style="margin-top:6px; color:var(--cyan);"></div>
+      <!-- 写真から問題作成 -->
+      <div class="photo-box">
+        <div style="font-weight:900; font-size:0.92rem; color:var(--cyan);">📷 写真を撮って問題を作成</div>
+        <div class="muted" style="margin-top:3px;">
+          教科書・ノート・プリントなどの写真を撮ると、AIが中身を読み取ってクイズを作ります。
+        </div>
 
+        <input id="photoFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
+        <div class="btn-row">
+          <button id="btnPickPhoto" type="button" class="btn btn-primary">📸 写真を撮る・選ぶ</button>
+          <button id="btnCreateFromPhoto" type="button" class="btn btn-amber" disabled>✨ この写真から問題作成</button>
+        </div>
+
+        <label for="photoInstruction">出題の希望（任意）</label>
+        <input id="photoInstruction" type="text" placeholder="例：漢字の読みをひらがなで8問／太字の用語から6問" />
+
+        <img id="photoPreview" class="photo-preview hidden" alt="選択した写真のプレビュー" />
+        <div id="photoStatus" class="muted" style="margin-top:8px; color:var(--cyan);"></div>
+      </div>
+
+      <!-- テキスト一括追加 -->
       <label for="bulkText">テキスト一括追加（1行に「問題, 答え, ヒント」）</label>
       <textarea id="bulkText" placeholder="例：&#10;薔薇, ばら, 赤い花&#10;海月, くらげ, 海の生き物"></textarea>
       <div class="btn-row">
@@ -520,9 +552,9 @@
   </div>
 
   <script>
-    const KEY_DECKS = "kanji_went_v3_decks";
-    const KEY_HIST = "kanji_went_v3_last_history";
-    const KEY_CFG = "kanji_went_v3_cfg";
+    const KEY_DECKS = "kanji_went_v4_decks";
+    const KEY_HIST = "kanji_went_v4_last_history";
+    const KEY_CFG = "kanji_went_v4_cfg";
 
     const DEFAULT_DECKS = [
       {
@@ -537,15 +569,6 @@
           { q: "温故知新", a: "おんこちしん", hint: "古いことから新しい道理を学ぶ" }
         ]
       }
-    ];
-
-    const SAMPLE_AI_POOL = [
-      { q: "躑躅", a: "つつじ", hint: "春に咲く色鮮やかな花" },
-      { q: "檸檬", a: "れもん", hint: "酸っぱい柑橘" },
-      { q: "雲雀", a: "ひばり", hint: "空高く鳴く鳥" },
-      { q: "蟷螂", a: "かまきり", hint: "前脚がかまの形をした虫" },
-      { q: "切磋琢磨", a: "せっさたくま", hint: "互いに磨き合うこと" },
-      { q: "電光石火", a: "でんこうせっか", hint: "とても速いこと" }
     ];
 
     const ROMAJI = {
@@ -582,6 +605,9 @@
     let decks = JSON.parse(localStorage.getItem(KEY_DECKS) || "null") || JSON.parse(JSON.stringify(DEFAULT_DECKS));
     let cfg = JSON.parse(localStorage.getItem(KEY_CFG) || "null") || { sec: 12, count: 10, sound: true, apiKey: "", activeDeckId: decks[0].id };
     let lastHistory = JSON.parse(localStorage.getItem(KEY_HIST) || "[]");
+
+    let capturedBase64 = "";
+    let capturedMime = "image/jpeg";
 
     let typed = "";
     let rBuf = "";
@@ -758,37 +784,98 @@
       });
     }
 
-    async function genAiQuestions() {
-      const log = document.getElementById("aiLog");
-      const theme = document.getElementById("aiTheme").value.trim() || "難読漢字";
-      const d = activeDeck();
+    // 写真ファイルをCanvasで軽量化してBase64化
+    function loadPhotoFile(file) {
+      const status = document.getElementById("photoStatus");
+      const preview = document.getElementById("photoPreview");
+      const btn = document.getElementById("btnCreateFromPhoto");
 
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1024;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          capturedBase64 = dataUrl.split(",")[1];
+          capturedMime = "image/jpeg";
+
+          preview.src = dataUrl;
+          preview.classList.remove("hidden");
+          btn.disabled = false;
+          status.textContent = "写真を読み込みました。「この写真から問題作成」を押してください。";
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function createQuestionsFromPhoto() {
+      const status = document.getElementById("photoStatus");
+      if (!capturedBase64) {
+        status.textContent = "先に写真を選択してください。";
+        return;
+      }
       if (!cfg.apiKey) {
-        const pick = [...SAMPLE_AI_POOL].sort(() => Math.random() - 0.5).slice(0, 4).map(x => ({ ...x, hint: `${theme}：${x.hint}` }));
-        d.items.push(...pick);
-        saveAll();
-        refreshScope();
-        log.textContent = `内蔵サンプルから${pick.length}問追加しました（APIキーを設定するとテーマに合わせて生成できます）。`;
+        status.textContent = "右上の「設定」からGemini APIキーを設定してください。";
         return;
       }
 
-      log.textContent = "AIで生成中...";
+      const extra = document.getElementById("photoInstruction").value.trim();
+      const btn = document.getElementById("btnCreateFromPhoto");
+      btn.disabled = true;
+      status.textContent = "写真の内容を読み取って問題を作成中...";
+
       try {
-        const prompt = `テーマ「${theme}」のクイズを6問作ってください。JSON配列のみで [{"q":"問題","a":"ひらがなの答え","hint":"ヒント"}] の形式で出力してください。`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
-        });
+        const prompt = [
+          "添付された写真（教科書・ノート・プリントなど）の学習内容から、クイズ問題を6〜10問作成してください。",
+          "出力は必ずJSON配列のみとし、各要素は {\"q\":\"問題文または漢字\",\"a\":\"ひらがなまたは短い答え\",\"hint\":\"短いヒントや解説\"} の形式にしてください。",
+          "タイピングで解答しやすいよう、日本語の読みはできるだけひらがなにしてください。",
+          extra ? `追加の希望：${extra}` : ""
+        ].filter(Boolean).join("\n");
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType: capturedMime, data: capturedBase64 } }
+                ]
+              }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          }
+        );
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const arr = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
-        const added = arr.filter(x => x.q && x.a).map(x => ({ q: String(x.q), a: String(x.a), hint: String(x.hint || "") }));
-        d.items.push(...added);
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+        const parsed = JSON.parse(rawText);
+
+        if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("問題を作成できませんでした");
+
+        const added = parsed
+          .filter(x => x && x.q && x.a)
+          .map(x => ({ q: String(x.q).trim(), a: String(x.a).trim(), hint: String(x.hint || "").trim() }));
+
+        activeDeck().items.push(...added);
         saveAll();
         refreshScope();
-        log.textContent = `AIが${added.length}問追加しました！`;
-      } catch (e) {
-        log.textContent = `生成失敗：${e.message}`;
+        status.textContent = `写真から${added.length}問を追加しました！`;
+      } catch (err) {
+        status.textContent = `作成エラー（${err.message}）。APIキーや通信を確認してください。`;
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -890,7 +977,14 @@
       decks.push({ id, name: `出題セット ${decks.length + 1}`, items: [] });
       cfg.activeDeckId = id; saveAll(); refreshScope();
     };
-    document.getElementById("btnGenAi").onclick = genAiQuestions;
+
+    document.getElementById("btnPickPhoto").onclick = () => document.getElementById("photoFileInput").click();
+    document.getElementById("photoFileInput").onchange = e => {
+      const file = e.target.files?.[0];
+      if (file) loadPhotoFile(file);
+    };
+    document.getElementById("btnCreateFromPhoto").onclick = createQuestionsFromPhoto;
+
     document.getElementById("btnAddBulk").onclick = () => {
       const rows = document.getElementById("bulkText").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
         const p = l.split(/[,、\t]/).map(s => s.trim());
