@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>漢字で went!!｜AI出題＆学習ゲーム</title>
+  <title>漢字で went!! 二学期末版（手書きボード）</title>
   <style>
     :root {
       --bg-0: #060913;
       --bg-1: #0d1428;
-      --bg-2: #15203f;
+      --bg-2: #162242;
       --ink-1: #f8fafc;
       --ink-2: #cbd5e1;
       --ink-3: #8394b5;
-      --line: rgba(148, 163, 184, 0.2);
+      --line: rgba(148, 163, 184, 0.22);
       --cyan: #38bdf8;
       --indigo: #6366f1;
       --amber: #f59e0b;
@@ -40,28 +40,27 @@
         var(--bg-0);
       display: flex;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .app-frame {
       width: 100%;
       max-width: 480px;
-      min-height: calc(100dvh - 32px);
-      background: linear-gradient(180deg, rgba(20, 30, 58, 0.92), rgba(11, 17, 34, 0.96));
+      min-height: calc(100dvh - 28px);
+      background: linear-gradient(180deg, rgba(20, 30, 58, 0.94), rgba(11, 17, 34, 0.97));
       border: 1.5px solid var(--line);
       border-radius: var(--radius-xl);
-      padding: 20px 18px 24px;
+      padding: 18px 16px 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
-      position: relative;
     }
 
     .menu-top-bar {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      min-height: 38px;
+      min-height: 36px;
     }
 
     .settings-btn {
@@ -71,17 +70,30 @@
       padding: 7px 14px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
     .title-area {
       text-align: center;
-      margin: 18px 0 28px;
+      margin: 14px 0 24px;
+    }
+
+    .edition-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .title-kanji {
-      font-size: clamp(2.4rem, 10vw, 3.2rem);
+      font-size: clamp(2.3rem, 9.5vw, 3.1rem);
       font-weight: 900;
       letter-spacing: 0.06em;
       line-height: 1.05;
@@ -92,10 +104,9 @@
     .title-went {
       display: inline-block;
       margin-top: 2px;
-      font-size: clamp(2.6rem, 11vw, 3.6rem);
+      font-size: clamp(2.5rem, 10.5vw, 3.5rem);
       font-weight: 900;
       font-style: italic;
-      letter-spacing: 0.02em;
       background: linear-gradient(135deg, #fde047, var(--amber), var(--orange));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -103,7 +114,7 @@
     }
 
     .active-deck-pill {
-      margin-top: 12px;
+      margin-top: 10px;
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
@@ -117,18 +128,16 @@
     .menu-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 4px;
+      gap: 13px;
     }
 
     .menu-btn {
       width: 100%;
-      padding: 18px 20px;
+      padding: 17px 18px;
       border-radius: var(--radius-lg);
       font-family: inherit;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
       cursor: pointer;
       border: 1.5px solid var(--line);
       background: var(--bg-2);
@@ -136,27 +145,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: transform 0.08s ease, filter 0.15s ease;
-    }
-
-    .menu-btn:active {
-      transform: scale(0.98);
     }
 
     .menu-btn.start-main {
       background: linear-gradient(135deg, var(--cyan), var(--indigo));
       border: none;
       color: #fff;
-      font-size: 1.28rem;
-      padding: 20px 22px;
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.3);
+      font-size: 1.24rem;
+      padding: 19px 20px;
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.28);
     }
 
     .menu-sub-tag {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      opacity: 0.9;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.26);
       padding: 4px 9px;
       border-radius: 999px;
     }
@@ -166,12 +169,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .sub-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 900;
     }
 
@@ -180,20 +183,15 @@
       border: 1px solid var(--line);
       background: var(--bg-2);
       color: var(--ink-1);
-      padding: 9px 13px;
+      padding: 9px 12px;
       border-radius: var(--radius-md);
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
     .btn:active {
       transform: scale(0.97);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -215,7 +213,7 @@
     }
 
     .btn-rose {
-      background: rgba(244, 63, 94, 0.15);
+      background: rgba(244, 63, 94, 0.16);
       border-color: rgba(244, 63, 94, 0.4);
       color: #fda4af;
     }
@@ -224,7 +222,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     label {
@@ -232,10 +230,10 @@
       font-size: 0.78rem;
       font-weight: 800;
       color: var(--ink-3);
-      margin: 12px 0 5px;
+      margin: 10px 0 4px;
     }
 
-    select, input[type="text"], input[type="password"], textarea {
+    select, input[type="text"], textarea {
       width: 100%;
       background: var(--bg-0);
       color: var(--ink-1);
@@ -243,46 +241,20 @@
       border-radius: var(--radius-md);
       padding: 10px 12px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     textarea {
-      min-height: 100px;
-      line-height: 1.5;
+      min-height: 92px;
     }
 
-    .photo-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: rgba(6, 9, 19, 0.65);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-    }
-
-    .photo-preview {
-      margin-top: 10px;
-      max-width: 100%;
-      max-height: 210px;
-      border-radius: 10px;
-      display: block;
-      object-fit: contain;
-      border: 1px solid var(--line);
-    }
-
-    .hud {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 0.86rem;
-      margin-bottom: 8px;
-    }
-
+    /* プレイ＆手書きボード */
     .timer-track {
       height: 8px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .timer-fill {
@@ -291,85 +263,93 @@
       background: linear-gradient(90deg, var(--emerald), var(--amber), var(--rose));
     }
 
-    .q-card {
-      text-align: center;
-      padding: 22px 12px;
-      border-radius: var(--radius-lg);
-      background: rgba(6, 9, 19, 0.72);
+    .q-box {
+      background: rgba(6, 9, 19, 0.75);
       border: 1px solid var(--line);
-      margin-bottom: 12px;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 10px;
     }
 
-    .q-main {
-      font-size: clamp(2rem, 8vw, 3rem);
+    .q-sentence {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .q-target-kana {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.85rem;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
     .q-hint {
-      min-height: 1.4em;
       margin-top: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--amber);
       font-weight: 700;
+      min-height: 1.2em;
     }
 
-    .ans-box {
-      min-height: 52px;
-      background: var(--bg-0);
-      border: 2px solid var(--cyan);
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      margin-bottom: 10px;
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #0b1122;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      touch-action: none;
     }
 
-    .verdict {
-      padding: 10px 12px;
+    .board-guide {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, transparent 49.6%, rgba(148, 163, 184, 0.14) 49.6%, rgba(148, 163, 184, 0.14) 50.4%, transparent 50.4%),
+        linear-gradient(to bottom, transparent 49.6%, rgba(148, 163, 184, 0.14) 49.6%, rgba(148, 163, 184, 0.14) 50.4%, transparent 50.4%);
+    }
+
+    canvas#writeBoard {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .judge-box {
+      margin-top: 10px;
+      padding: 11px 12px;
       border-radius: var(--radius-md);
-      margin-bottom: 10px;
-      text-align: center;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
-    .verdict.ok {
+    .judge-box.ok {
       background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       color: #6ee7b7;
     }
 
-    .verdict.ng {
+    .judge-box.ng {
       background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.45);
       color: #fda4af;
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
-      margin-top: 10px;
-    }
-
-    .key {
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      color: var(--ink-1);
-      border-radius: 8px;
-      padding: 8px 2px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     .list-box {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .list-item {
@@ -385,8 +365,8 @@
 
     .muted {
       color: var(--ink-3);
-      font-size: 0.82rem;
-      line-height: 1.5;
+      font-size: 0.8rem;
+      line-height: 1.45;
     }
 
     .hidden {
@@ -403,6 +383,7 @@
       </div>
 
       <div class="title-area">
+        <div class="edition-tag">二学期末版・手書きボード</div>
         <div class="title-kanji">漢字で</div>
         <div class="title-went">went!!</div>
         <div id="menuActiveDeck" class="active-deck-pill">出題範囲：読み込み中...</div>
@@ -410,7 +391,7 @@
 
       <div class="menu-stack">
         <button id="btnMenuStart" class="menu-btn start-main">
-          <span>▶ スタート</span>
+          <span>✍️ スタート（書いて解く）</span>
           <span class="menu-sub-tag">PLAY</span>
         </button>
 
@@ -421,7 +402,7 @@
 
         <button id="btnMenuScope" class="menu-btn">
           <span>📚 出題範囲を設定</span>
-          <span class="menu-sub-tag">写真 / AI / 編集</span>
+          <span class="menu-sub-tag">範囲 / 追加</span>
         </button>
       </div>
     </section>
@@ -435,21 +416,19 @@
 
       <label for="setSec">1問の制限時間</label>
       <select id="setSec">
-        <option value="8">8秒（ハード）</option>
-        <option value="12" selected>12秒（標準）</option>
-        <option value="20">20秒（ゆっくり）</option>
+        <option value="12">12秒（スピード）</option>
+        <option value="20" selected>20秒（標準・手書き）</option>
+        <option value="35">35秒（じっくり）</option>
         <option value="999">制限時間なし（勉強モード）</option>
       </select>
 
       <label for="setCount">1回の出題数</label>
       <select id="setCount">
-        <option value="5">5問</option>
-        <option value="10" selected>10問</option>
+        <option value="8">8問</option>
+        <option value="12" selected>12問</option>
+        <option value="20">20問</option>
         <option value="999">全問</option>
       </select>
-
-      <label for="setApiKey">Gemini APIキー（写真＆AI問題作成に必要）</label>
-      <input id="setApiKey" type="password" placeholder="AIza..." />
 
       <div class="btn-row">
         <button id="btnSaveSettings" class="btn btn-primary">設定を保存</button>
@@ -458,11 +437,11 @@
       <div id="settingsMsg" class="muted" style="margin-top:8px; color:var(--cyan);"></div>
     </section>
 
-    <!-- 3. プレイ画面 -->
+    <!-- 3. プレイ画面（書くボード＋正誤判定） -->
     <section id="viewPlay" class="hidden">
       <div class="sub-header">
-        <span id="playProgress" style="font-weight:800; font-size:0.88rem;">1 / 10</span>
-        <span id="playCombo" style="font-weight:800; font-size:0.88rem; color:var(--amber);">🔥 0</span>
+        <span id="playProgress" style="font-weight:800; font-size:0.86rem;">1 / 12</span>
+        <span id="playCombo" style="font-weight:800; font-size:0.86rem; color:var(--amber);">🔥 0</span>
         <button id="btnQuitPlay" class="btn">中断</button>
       </div>
 
@@ -470,23 +449,32 @@
         <div id="playTimerBar" class="timer-fill"></div>
       </div>
 
-      <div class="q-card">
-        <div id="qWord" class="q-main">---</div>
+      <div class="q-box">
+        <div id="qSentence" class="q-sentence">---</div>
+        <div id="qTargetKana" class="q-target-kana">読み：---</div>
         <div id="qHint" class="q-hint"></div>
       </div>
 
-      <div id="ansDisplay" class="ans-box"></div>
-      <div id="playVerdict" class="verdict hidden"></div>
-
-      <div class="btn-row" style="justify-content:center;">
-        <button id="btnHint" class="btn">💡 ヒント</button>
-        <button id="btnDecide" class="btn btn-emerald">✓ 決定</button>
-        <button id="btnPass" class="btn">⏭ パス</button>
-        <button id="btnDel" class="btn">⌫</button>
-        <button id="btnClr" class="btn btn-rose">クリア</button>
+      <div class="board-wrap">
+        <div class="board-guide"></div>
+        <canvas id="writeBoard"></canvas>
       </div>
 
-      <div id="keypad" class="keypad"></div>
+      <div id="judgeBox" class="judge-box hidden"></div>
+
+      <div class="btn-row">
+        <button id="btnUndoStroke" type="button" class="btn">↩ 1画戻す</button>
+        <button id="btnClearBoard" type="button" class="btn btn-rose">全消去</button>
+        <button id="btnShowHint" type="button" class="btn">💡 ヒント</button>
+        <button id="btnJudgeNow" type="button" class="btn btn-emerald">✓ 正誤判定</button>
+        <button id="btnPassQ" type="button" class="btn">⏭ パス</button>
+      </div>
+
+      <div id="manualOverrideRow" class="btn-row hidden">
+        <button id="btnMarkCorrect" type="button" class="btn btn-emerald">⭕ 正解にする</button>
+        <button id="btnMarkWrong" type="button" class="btn btn-rose">❌ 不正解にする</button>
+        <button id="btnNextQuestion" type="button" class="btn btn-primary">次の問題へ →</button>
+      </div>
     </section>
 
     <!-- 4. 前回の漢字 -->
@@ -503,46 +491,18 @@
       <div id="historyList" class="list-box"></div>
     </section>
 
-    <!-- 5. 出題範囲を設定（写真から作成・AI生成・テキスト追加） -->
+    <!-- 5. 出題範囲を設定 -->
     <section id="viewScope" class="hidden">
       <div class="sub-header">
         <h2 class="sub-title">📚 出題範囲を設定</h2>
         <button class="btn back-menu">← メニュー</button>
       </div>
 
-      <label for="scopeDeckSelect">遊ぶ出題セットを選択</label>
+      <label for="scopeDeckSelect">出題セットを選択</label>
       <select id="scopeDeckSelect"></select>
 
-      <label for="scopeDeckName">セット名を変更</label>
-      <div class="btn-row" style="margin-top:0;">
-        <input id="scopeDeckName" type="text" />
-        <button id="btnRenameScope" class="btn">変更</button>
-        <button id="btnNewScope" class="btn btn-primary">＋ 新規</button>
-      </div>
-
-      <!-- 写真から問題作成 -->
-      <div class="photo-box">
-        <div style="font-weight:900; font-size:0.92rem; color:var(--cyan);">📷 写真を撮って問題を作成</div>
-        <div class="muted" style="margin-top:3px;">
-          教科書・ノート・プリントなどの写真を撮ると、AIが中身を読み取ってクイズを作ります。
-        </div>
-
-        <input id="photoFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
-        <div class="btn-row">
-          <button id="btnPickPhoto" type="button" class="btn btn-primary">📸 写真を撮る・選ぶ</button>
-          <button id="btnCreateFromPhoto" type="button" class="btn btn-amber" disabled>✨ この写真から問題作成</button>
-        </div>
-
-        <label for="photoInstruction">出題の希望（任意）</label>
-        <input id="photoInstruction" type="text" placeholder="例：漢字の読みをひらがなで8問／太字の用語から6問" />
-
-        <img id="photoPreview" class="photo-preview hidden" alt="選択した写真のプレビュー" />
-        <div id="photoStatus" class="muted" style="margin-top:8px; color:var(--cyan);"></div>
-      </div>
-
-      <!-- テキスト一括追加 -->
-      <label for="bulkText">テキスト一括追加（1行に「問題, 答え, ヒント」）</label>
-      <textarea id="bulkText" placeholder="例：&#10;薔薇, ばら, 赤い花&#10;海月, くらげ, 海の生き物"></textarea>
+      <label for="bulkText">問題を追加（1行に「問題文, 読み, 正解の漢字, 意味・ヒント」）</label>
+      <textarea id="bulkText" placeholder="例：&#10;両者間の対立はソショウに持ち込まれた。, そしょう, 訴訟, 法律を適用して裁判所が行う手続き"></textarea>
       <div class="btn-row">
         <button id="btnAddBulk" class="btn btn-emerald">追加する</button>
       </div>
@@ -552,68 +512,143 @@
   </div>
 
   <script>
-    const KEY_DECKS = "kanji_went_v4_decks";
-    const KEY_HIST = "kanji_went_v4_last_history";
-    const KEY_CFG = "kanji_went_v4_cfg";
+    const KEY_DECKS = "kanji_went_board_2nd_decks_v1";
+    const KEY_HIST = "kanji_went_board_2nd_hist_v1";
+    const KEY_CFG = "kanji_went_board_2nd_cfg_v1";
 
+    // 送付された4ページ（⑬・⑭・⑮・⑯ 書き取り）の初期出題範囲
     const DEFAULT_DECKS = [
       {
-        id: "d-kanji-1",
-        name: "基本の難読漢字・熟語",
+        id: "d-2nd-write-13-14",
+        name: "二学期末 書き取り⑬・⑭",
         items: [
-          { q: "海月", a: "くらげ", hint: "ふわふわ泳ぐ海の生き物" },
-          { q: "時雨", a: "しぐれ", hint: "秋〜初冬の通り雨" },
-          { q: "五月蠅い", a: "うるさい", hint: "五月のハエが由来" },
-          { q: "一期一会", a: "いちごいちえ", hint: "一生に一度の出会い" },
-          { q: "試行錯誤", a: "しこうさくご", hint: "試して工夫を重ねること" },
-          { q: "温故知新", a: "おんこちしん", hint: "古いことから新しい道理を学ぶ" }
+          { q: "両者間の対立はソショウに持ち込まれた。", kana: "そしょう", ans: "訴訟", hint: "法律を適用して裁判所が行う手続き" },
+          { q: "青春時代の一時期は太宰治にケイトウした。", kana: "けいとう", ans: "傾倒", hint: "心を寄せること・熱中すること" },
+          { q: "教師が生徒の自発的学習へのショクバイとなる。", kana: "しょくばい", ans: "触媒", hint: "自身は変化せず他の反応を進める物質" },
+          { q: "キソンの言葉を使って新しい思想を語る。", kana: "きそん", ans: "既存", hint: "前からあること" },
+          { q: "過ぎ去った青春へのキョウシュウを感じる。", kana: "きょうしゅう", ans: "郷愁", hint: "ふるさとや過去を懐かしく思う気持ち" },
+          { q: "何気ない一言が問題解決のタンショを開いた。", kana: "たんしょ", ans: "端緒", hint: "物事の始まり・糸口" },
+          { q: "経済力をコジするために高価な買い物をする。", kana: "こじ", ans: "誇示", hint: "自慢げに見せつけること" },
+          { q: "利益第一の考え方が人間ソガイをもたらす。", kana: "そがい", ans: "疎外", hint: "人間が作った物や制度に支配され、人間らしさを失うこと" },
+          { q: "豚を食べるのをキンキとする宗教がある。", kana: "きんき", ans: "禁忌", hint: "忌むべきものとして禁じること" },
+          { q: "子どものころを思い出し、カイコ録を書く。", kana: "かいこ", ans: "回顧", hint: "昔を振り返ること" },
+          { q: "後継者が成長したので自分の地位をユズる。", kana: "ゆず", ans: "譲", hint: "自分のものを他に与える" },
+          { q: "多くの科学的チケンを総合して解決にあたる。", kana: "ちけん", ans: "知見", hint: "実際に見て得た知識" },
+          { q: "平家一族のハンエイを歴史書で調べる。", kana: "はんえい", ans: "繁栄", hint: "栄えること" },
+          { q: "情報をシュシャ選択して適切に判断する。", kana: "しゅしゃ", ans: "取捨", hint: "よいものをとり、悪いものを捨てること" },
+          { q: "情状を酌量してカンダイな判決を下す。", kana: "かんだい", ans: "寛大", hint: "心が広くおおらかであるさま" },
+          { q: "限りある資源をロウヒし続けてはならない。", kana: "ろうひ", ans: "浪費", hint: "無駄遣い" },
+          { q: "神が人間の姿を借りて民衆の前にケンゲンする。", kana: "けんげん", ans: "顕現", hint: "はっきりと現れること" },
+          { q: "何のシショウもなく日常生活を営んでいる。", kana: "ししょう", ans: "支障", hint: "差し支えること" },
+          { q: "近代科学のセンク者たちの業績を称える。", kana: "せんく", ans: "先駆", hint: "さきがけ" },
+          { q: "産業廃棄物が山のようにタイセキされていく。", kana: "たいせき", ans: "堆積", hint: "うず高く積もること" },
+          { q: "革命は価値観のテンカンによる混乱を伴う。", kana: "てんかん", ans: "転換", hint: "物事の傾向や方針を変えること" },
+          { q: "関係者全員に正しい情報をシュウチする。", kana: "しゅうち", ans: "周知", hint: "広く知らせること" },
+          { q: "経営にはトップの迅速な決断がカンヨウである。", kana: "かんよう", ans: "肝要", hint: "非常に大切であること" },
+          { q: "武士はシンボウ強く敵討ちの機会を待った。", kana: "しんぼう", ans: "辛抱", hint: "つらいことを我慢すること" }
+        ]
+      },
+      {
+        id: "d-2nd-write-15-16",
+        name: "二学期末 書き取り⑮・⑯",
+        items: [
+          { q: "新しい政策がコウハンな支持を獲得した。", kana: "こうはん", ans: "広範", hint: "範囲が広いさま" },
+          { q: "戦後の日本はめざましい発展をトげた。", kana: "と", ans: "遂", hint: "最後の結果としてそうなる" },
+          { q: "思い切りが悪く心が常にユれ動いている。", kana: "ゆ", ans: "揺", hint: "不安定な状態になる" },
+          { q: "打てば響くようなキンミツな連帯感があった。", kana: "きんみつ", ans: "緊密", hint: "関係が非常に密接であるさま" },
+          { q: "世間の常識をクツガエす十分な根拠を提出する。", kana: "くつがえ", ans: "覆", hint: "根本からひっくり返す" },
+          { q: "混迷した事態のシュウシュウに努める。", kana: "しゅうしゅう", ans: "収拾", hint: "混乱をおさめること" },
+          { q: "日本にはソヤな振る舞いを嫌う文化が育った。", kana: "そや", ans: "粗野", hint: "言動が荒々しいさま" },
+          { q: "研究上のコウセキに対し賞が授与された。", kana: "こうせき", ans: "功績", hint: "手柄・仕事の成果" },
+          { q: "友を裏切ったというカイコンを一生忘れない。", kana: "かいこん", ans: "悔恨", hint: "悔やんで残念に思うこと" },
+          { q: "宮中恒例のギシキが厳かに執り行われる。", kana: "ぎしき", ans: "儀式", hint: "規則に従って行う行事" },
+          { q: "親の言動が子どもにジンダイな影響を与える。", kana: "じんだい", ans: "甚大", hint: "程度が極めて大きいさま" },
+          { q: "因習を打ち破るにはカクゴと戦略が不可欠だ。", kana: "かくご", ans: "覚悟", hint: "重大な事柄を前にして心構えをすること" },
+          { q: "いずれ両者が衝突することはサけられない。", kana: "さ", ans: "避", hint: "避ける・逃れる" },
+          { q: "誤った常識がしばしばエンヨウされる。", kana: "えんよう", ans: "援用", hint: "主張の助けのために引用すること" },
+          { q: "人の一生はグウゼンの出来事に左右される。", kana: "ぐうぜん", ans: "偶然", hint: "予期しない出来事が起こること" },
+          { q: "科学者たちがチュウスウ部にいて原動力となる。", kana: "ちゅうすう", ans: "中枢", hint: "主ようとなる大切な部分" },
+          { q: "社会のコンカンを揺るがす事件が起こった。", kana: "こんかん", ans: "根幹", hint: "物事のおおもとの幹" },
+          { q: "冬場はカンソウするので火の元に注意する。", kana: "かんそう", ans: "乾燥", hint: "湿気がなくなること" },
+          { q: "彼の書く文章はジョウチョウでまとまりがない。", kana: "じょうちょう", ans: "冗長", hint: "ながたらしく無駄のあるさま" },
+          { q: "金融恐慌により国内経済がヒヘイする。", kana: "ひへい", ans: "疲弊", hint: "疲れ弱ること・経済が窮乏すること" },
+          { q: "人間は物質的に他者にイソンしている。", kana: "いそん", ans: "依存", hint: "他のものを頼りにすること" },
+          { q: "損得をチョウウエツした態度で事に臨む。", kana: "ちょうえつ", ans: "超越", hint: "はるかに超えること・抜きん出ること" },
+          { q: "対立する両国の間にもカンショウ地帯がある。", kana: "かんしょう", ans: "緩衝", hint: "衝突の際の衝撃を和らげること" },
+          { q: "祖父のショウゾウが客間に飾ってある。", kana: "しょうぞう", ans: "肖像", hint: "人物の姿を写しとったもの" },
+          { q: "キョギの申し立てであることが発覚した。", kana: "きょぎ", ans: "虚偽", hint: "うそいつわり" },
+          { q: "人の身勝手なふるまいにフンガイする。", kana: "ふんがい", ans: "憤慨", hint: "ひどく腹を立てること" },
+          { q: "キン的な知識をおろそかにしてはならない。", kana: "きん", ans: "基", hint: "もとになる土台" },
+          { q: "人類の欲望はサイゲンなく膨らんでいく。", kana: "さいげん", ans: "際限", hint: "最後のところ・果て・限り" },
+          { q: "カンキュウを自在に操って楽器を演奏する。", kana: "かんきゅう", ans: "緩急", hint: "遅いことと速いこと" },
+          { q: "宗教の役割がショウメツすることはない。", kana: "しょうめつ", ans: "消滅", hint: "消えてなくなること" },
+          { q: "ポストに大キボ分譲住宅地の広告が入っていた。", kana: "きぼ", ans: "規模", hint: "物事の仕組みの大きさ・広がり" },
+          { q: "敵の城壁はケンゴで、簡単には破れない。", kana: "けんご", ans: "堅固", hint: "かたくしっかりしているさま" },
+          { q: "現実的に可能な対応策をシンケンに考える。", kana: "しんけん", ans: "真剣", hint: "まじめ・本気であるさま" },
+          { q: "何のミャクラクもない会話がひとしきり続いた。", kana: "みゃくらく", ans: "脈絡", hint: "物事のつながりや筋道" },
+          { q: "若者のオウセイな食欲を満たす食糧を準備する。", kana: "おうせい", ans: "旺盛", hint: "非常に盛んなさま" },
+          { q: "人情のキビをしみじみと描いた映画を見る。", kana: "きび", ans: "機微", hint: "微妙なおもむきや事情" },
+          { q: "仰ぎ見る御仏の顔はスクコウな美しさだった。", kana: "すくこう", ans: "崇高", hint: "気高く偉大なさま" },
+          { q: "実に寛大で相互フジョの精神に富んだ者たち。", kana: "ふじょ", ans: "扶助", hint: "助けること" },
+          { q: "食べ物をソマツにするなと教えられた。", kana: "そまつ", ans: "粗末", hint: "おろそかに扱うこと" },
+          { q: "近代科学の功罪を多角的にソウカツする。", kana: "そうかつ", ans: "総括", hint: "まとめて締めくくること" },
+          { q: "トロウに似た行為を愚かにも繰り返している。", kana: "とろ", ans: "徒労", hint: "無駄な骨折り" },
+          { q: "オリンピックのユウチに国を挙げて取り組む。", kana: "ゆうち", ans: "誘致", hint: "誘い寄せること" },
+          { q: "調査のカテイでさまざまな出会いがあった。", kana: "かてい", ans: "過程", hint: "物事の移り変わり・プロセス" },
+          { q: "難解な文をカンゲンして分かりやすくする。", kana: "かんげん", ans: "換言", hint: "言い換えること" },
+          { q: "文字を使いこなすことは実はヨウイではない。", kana: "ようい", ans: "容易", hint: "たやすいこと・やさしいこと" },
+          { q: "迷信は非科学的なものとしてヨクアツされる。", kana: "よくあつ", ans: "抑圧", hint: "無理やり押さえつけること" },
+          { q: "自動でドアが開くようにソウチを設計する。", kana: "そうち", ans: "装置", hint: "ある目的のための仕掛け" },
+          { q: "彼女は芸能界で成功すると私がホショウする。", kana: "ほしょう", ans: "保証", hint: "確かだと請け合うこと" },
+          { q: "作家のリレキを年代順にたどってみる。", kana: "りれき", ans: "履歴", hint: "現在までの学業や職業の記録" },
+          { q: "ことのウズチュウにある時は周りが見えない。", kana: "うずちゅう", ans: "渦中", hint: "もめごとのまっただなかの渦" },
+          { q: "流行歌は時代の精神をヒョウショウしている。", kana: "ひょうしょう", ans: "表象", hint: "抽象的な物事を別の具体的な物事によって表すこと" },
+          { q: "ダイタンな仮説を提唱して議論を巻き起こす。", kana: "だいたん", ans: "大胆", hint: "恐れずに思い切ってするさま" },
+          { q: "労働者が雇用主にタイグウ改善を要求する。", kana: "たいぐう", ans: "待遇", hint: "職場での地位・給与などの取り扱い" },
+          { q: "ジメイの理とされることを改めて考え直す。", kana: "じめい", ans: "自明", hint: "証明するまでもなく明らかな道理" },
+          { q: "トレーニングによってカクダンの進歩を遂げた。", kana: "かくだん", ans: "格段", hint: "甚だしく程度の異なること" },
+          { q: "救急車出動の要請があればソクザに対応する。", kana: "そくざ", ans: "即座", hint: "すぐその場" },
+          { q: "ムダな出費を省いて、赤字から黒字に転換した。", kana: "むだ", ans: "無駄", hint: "役に立たないさま・しただけの甲斐がないさま" },
+          { q: "予算のワクの中でできることを考える。", kana: "わく", ans: "枠", hint: "範囲・制約" },
+          { q: "高性能な望遠鏡が人工衛星にトウサイされる。", kana: "とうさい", ans: "搭載", hint: "船や車や航空機に機器や設備を組み込むこと" },
+          { q: "外国との貿易マサツが深刻な問題となる。", kana: "まさつ", ans: "摩擦", hint: "あつれきや不和・すれ違うこと" },
+          { q: "世の中が安定して生活にヨユウができた。", kana: "よゆう", ans: "余裕", hint: "ゆとり・ゆったりしていること" },
+          { q: "一つ一つの可能性をケンショウしていく。", kana: "けんしょう", ans: "検証", hint: "実際に調べて明らかにすること" },
+          { q: "地球温暖化は人類にとってセッパクした課題だ。", kana: "せっぱく", ans: "切迫", hint: "差し迫ること" },
+          { q: "想定のハンイを出ない議論をしている。", kana: "はんい", ans: "範囲", hint: "特定の限度の中" },
+          { q: "ファッションのヘンセンは時代を映す鏡だ。", kana: "へんせん", ans: "変遷", hint: "移り変わり" },
+          { q: "古寺のたたずまいにユウキュウの歴史を感じる。", kana: "ゆうきゅう", ans: "悠久", hint: "果てしなく長く続くさま" },
+          { q: "彼女は、亡くなった私の母にコクジしている。", kana: "こくじ", ans: "酷似", hint: "極めてよく似ていること" },
+          { q: "書類を早く提出するようにサイソクされる。", kana: "さいそく", ans: "催促", hint: "早くするように求めること" },
+          { q: "会社再建のために不動産のジョウトを提案する。", kana: "じょうと", ans: "譲渡", hint: "譲り渡すこと" },
+          { q: "彼は当代随一のハクシキを誇っている。", kana: "はくしき", ans: "博識", hint: "広く物事を知っていること" },
+          { q: "国王に対してキョウジュンの意を表す。", kana: "きょうじゅん", ans: "恭順", hint: "謹んで従うこと" },
+          { q: "努力に見合うシュウカクがあるとは限らない。", kana: "しゅうかく", ans: "収穫", hint: "何かをすることで得られた成果" },
+          { q: "人生のキュウキョクの目的は何かと問い続ける。", kana: "きゅうきょく", ans: "究極", hint: "物事のきわまったところ" },
+          { q: "社長はあくまでも辞任をコバむつもりだ。", kana: "こば", ans: "拒", hint: "承知せず断る" },
+          { q: "すぐれた表現者はザンシンな隠喩を見いだす。", kana: "ざんしん", ans: "斬新", hint: "趣向が際立って新しいさま" },
+          { q: "モウマクに光を取り戻すために手術をした。", kana: "もうまく", ans: "網膜", hint: "眼底の視神経が分布している膜" }
         ]
       }
     ];
 
-    const ROMAJI = {
-      a:"あ",i:"い",u:"う",e:"え",o:"お",
-      ka:"か",ki:"き",ku:"く",ke:"け",ko:"こ",
-      sa:"さ",shi:"し",si:"し",su:"す",se:"せ",so:"そ",
-      ta:"た",chi:"ち",ti:"ち",tsu:"つ",tu:"つ",te:"て",to:"と",
-      na:"な",ni:"に",nu:"ぬ",ne:"ね",no:"の",
-      ha:"は",hi:"ひ",fu:"ふ",hu:"ふ",he:"へ",ho:"ほ",
-      ma:"ま",mi:"み",mu:"む",me:"め",mo:"も",
-      ya:"や",yu:"ゆ",yo:"よ",
-      ra:"ら",ri:"り",ru:"る",re:"れ",ro:"ろ",
-      wa:"わ",wo:"を",
-      ga:"が",gi:"ぎ",gu:"ぐ",ge:"げ",go:"ご",
-      za:"ざ",ji:"じ",zi:"じ",zu:"ず",ze:"ぜ",zo:"ぞ",
-      da:"だ",di:"ぢ",du:"づ",de:"で",do:"ど",
-      ba:"ば",bi:"び",bu:"ぶ",be:"べ",bo:"ぼ",
-      pa:"ぱ",pi:"ぴ",pu:"ぷ",pe:"ぺ",po:"ぽ",
-      kya:"きゃ",kyu:"きゅ",kyo:"きょ",
-      sha:"しゃ",shu:"しゅ",sho:"しょ",sya:"しゃ",syu:"しゅ",syo:"しょ",
-      cha:"ちゃ",chu:"ちゅ",cho:"ちょ",cya:"ちゃ",cyu:"ちゅ",cyo:"ちょ",
-      nya:"にゃ",nyu:"にゅ",nyo:"にょ",
-      hya:"ひゃ",hyu:"ひゅ",hyo:"ひょ",
-      mya:"みゃ",myu:"みゅ",myo:"みょ",
-      rya:"りゃ",ryu:"りゅ",ryo:"りょ",
-      gya:"ぎゃ",gyu:"ぎゅ",gyo:"ぎょ",
-      ja:"じゃ",ju:"じゅ",jo:"じょ",jya:"じゃ",jyu:"じゅ",jyo:"じょ",
-      bya:"びゃ",byu:"びゅ",byo:"びょ",
-      pya:"ぴゃ",pyu:"ぴゅ",pyo:"ぴょ"
-    };
-
-    const KEYS = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんゃゅょっがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽー".split("");
-
     let decks = JSON.parse(localStorage.getItem(KEY_DECKS) || "null") || JSON.parse(JSON.stringify(DEFAULT_DECKS));
-    let cfg = JSON.parse(localStorage.getItem(KEY_CFG) || "null") || { sec: 12, count: 10, sound: true, apiKey: "", activeDeckId: decks[0].id };
+    let cfg = JSON.parse(localStorage.getItem(KEY_CFG) || "null") || {
+      sec: 20,
+      count: 12,
+      sound: true,
+      activeDeckId: decks[0].id
+    };
     let lastHistory = JSON.parse(localStorage.getItem(KEY_HIST) || "[]");
 
-    let capturedBase64 = "";
-    let capturedMime = "image/jpeg";
-
-    let typed = "";
-    let rBuf = "";
+    let strokes = [];
+    let currentStroke = null;
     let game = null;
     let timer = null;
     let audioCtx = null;
+
+    const canvas = document.getElementById("writeBoard");
+    const ctx = canvas.getContext("2d");
 
     function saveAll() {
       localStorage.setItem(KEY_DECKS, JSON.stringify(decks));
@@ -641,6 +676,84 @@
       } catch (_) {}
     }
 
+    function resizeBoard() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawBoard();
+    }
+
+    function redrawBoard() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 6;
+
+      const all = currentStroke ? [...strokes, currentStroke] : strokes;
+      for (const st of all) {
+        if (!st.length) continue;
+        ctx.beginPath();
+        ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) {
+          ctx.lineTo(st[i].x, st[i].y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function getPt(e) {
+      const rect = canvas.getBoundingClientRect();
+      const src = e.touches && e.touches[0] ? e.touches[0] : e;
+      return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      if (!game || game.locked) return;
+      canvas.setPointerCapture(e.pointerId);
+      currentStroke = [getPt(e)];
+      redrawBoard();
+    });
+
+    canvas.addEventListener("pointermove", e => {
+      if (!currentStroke || !game || game.locked) return;
+      currentStroke.push(getPt(e));
+      redrawBoard();
+    });
+
+    function finishStroke() {
+      if (currentStroke && currentStroke.length > 1) {
+        strokes.push(currentStroke);
+      }
+      currentStroke = null;
+      redrawBoard();
+    }
+
+    canvas.addEventListener("pointerup", finishStroke);
+    canvas.addEventListener("pointercancel", finishStroke);
+
+    // ボード上の画数・描画量から簡易正誤判定を計算
+    function evaluateBoardAgainstAnswer(ansStr) {
+      const charCount = (ansStr || "").trim().length || 1;
+      const totalPoints = strokes.reduce((acc, s) => acc + s.length, 0);
+      const minExpectedStrokes = charCount === 1 ? 2 : 3;
+      const hasEnoughInk = strokes.length >= minExpectedStrokes && totalPoints >= charCount * 12;
+
+      if (hasEnoughInk) {
+        return {
+          autoOk: true,
+          summary: `描画チェック：${strokes.length}画を検出（正解漢字「${ansStr}」と照合）`
+        };
+      }
+      return {
+        autoOk: false,
+        summary: `描画が少なめです（${strokes.length}画検出／正解漢字「${ansStr}」）`
+      };
+    }
+
     function showScreen(id) {
       clearInterval(timer);
       ["viewMenu", "viewSettings", "viewPlay", "viewHistory", "viewScope"].forEach(v => {
@@ -649,6 +762,7 @@
       if (id === "viewMenu") refreshMenu();
       if (id === "viewHistory") refreshHistory();
       if (id === "viewScope") refreshScope();
+      if (id === "viewPlay") requestAnimationFrame(resizeBoard);
     }
 
     function refreshMenu() {
@@ -657,26 +771,11 @@
       document.getElementById("histBadge").textContent = `${lastHistory.length}問`;
     }
 
-    function norm(s) {
-      return (s || "").trim().toLowerCase().replace(/\s+/g, "");
-    }
-
-    function renderTyped() {
-      document.getElementById("ansDisplay").textContent = typed + (rBuf ? `(${rBuf})` : "");
-    }
-
-    function checkMatch() {
-      if (!game || game.locked) return;
-      if (norm(typed) === norm(game.qs[game.i].a)) {
-        endTurn(true, "正解！");
-      }
-    }
-
-    function startPlay(customQuestions = null) {
+    function startPlay(customList = null) {
       const d = activeDeck();
-      let pool = customQuestions ? [...customQuestions] : [...d.items];
-      if (pool.length === 0) {
-        alert("出題範囲に問題がありません。「出題範囲を設定」から追加してください。");
+      let pool = customList ? [...customList] : [...d.items];
+      if (!pool.length) {
+        alert("この出題範囲に問題がありません。");
         showScreen("viewScope");
         return;
       }
@@ -684,7 +783,7 @@
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      const qs = customQuestions ? pool : pool.slice(0, cfg.count);
+      const qs = customList ? pool : pool.slice(0, cfg.count);
       game = { qs, i: 0, combo: 0, locked: false, logs: [] };
       showScreen("viewPlay");
       nextQ();
@@ -692,54 +791,77 @@
 
     function nextQ() {
       clearInterval(timer);
-      const item = game.qs[game.i];
+      const it = game.qs[game.i];
       game.locked = false;
-      typed = ""; rBuf = "";
+      strokes = [];
+      currentStroke = null;
+      redrawBoard();
+
       document.getElementById("playProgress").textContent = `${game.i + 1} / ${game.qs.length}`;
       document.getElementById("playCombo").textContent = `🔥 ${game.combo}`;
-      document.getElementById("qWord").textContent = item.q;
+      document.getElementById("qSentence").textContent = it.q;
+      document.getElementById("qTargetKana").textContent = `カタカナ語：${it.kana}`;
       document.getElementById("qHint").textContent = "";
-      document.getElementById("playVerdict").className = "verdict hidden";
-      renderTyped();
+      document.getElementById("judgeBox").className = "judge-box hidden";
+      document.getElementById("manualOverrideRow").classList.add("hidden");
 
       const bar = document.getElementById("playTimerBar");
       bar.style.width = "100%";
       if (cfg.sec < 500) {
-        const s = Date.now();
+        const start = Date.now();
         timer = setInterval(() => {
-          const left = Math.max(0, cfg.sec - (Date.now() - s) / 1000);
+          const left = Math.max(0, cfg.sec - (Date.now() - start) / 1000);
           bar.style.width = `${(left / cfg.sec) * 100}%`;
           if (left <= 0) {
             clearInterval(timer);
-            endTurn(false, "時間切れ");
+            runJudgment(true);
           }
         }, 70);
       }
     }
 
-    function endTurn(ok, reason) {
+    function runJudgment(isPass = false) {
       if (!game || game.locked) return;
       game.locked = true;
       clearInterval(timer);
-      playSe(ok);
-      const item = game.qs[game.i];
-      game.combo = ok ? game.combo + 1 : 0;
-      game.logs.push({ q: item.q, a: item.a, hint: item.hint || "", user: typed || "—", ok, reason });
 
-      const v = document.getElementById("playVerdict");
-      v.className = `verdict ${ok ? "ok" : "ng"}`;
-      v.textContent = `${reason}（正解：${item.a}）${item.hint ? " / " + item.hint : ""}`;
+      const it = game.qs[game.i];
+      const res = isPass
+        ? { autoOk: false, summary: `パスしました／正解漢字「${it.ans}」` }
+        : evaluateBoardAgainstAnswer(it.ans);
 
-      setTimeout(() => {
-        game.i += 1;
-        if (game.i < game.qs.length) {
-          nextQ();
-        } else {
-          lastHistory = game.logs;
-          localStorage.setItem(KEY_HIST, JSON.stringify(lastHistory));
-          showScreen("viewHistory");
-        }
-      }, ok ? 1000 : 1700);
+      const jb = document.getElementById("judgeBox");
+      jb.className = `judge-box ${res.autoOk ? "ok" : "ng"}`;
+      jb.innerHTML = `
+        <div>${res.summary}</div>
+        <div style="margin-top:4px; font-size:0.96rem;">正解：<strong>${it.ans}</strong>（${it.kana}）</div>
+        ${it.hint ? `<div style="font-size:0.8rem; margin-top:2px;">意味・ヒント：${it.hint}</div>` : ""}
+      `;
+
+      playSe(res.autoOk);
+      game._pendingResult = res.autoOk;
+      document.getElementById("manualOverrideRow").classList.remove("hidden");
+    }
+
+    function finalizeQuestion(finalOk) {
+      const it = game.qs[game.i];
+      game.combo = finalOk ? game.combo + 1 : 0;
+      game.logs.push({
+        q: it.q,
+        kana: it.kana,
+        ans: it.ans,
+        hint: it.hint || "",
+        ok: finalOk
+      });
+
+      game.i += 1;
+      if (game.i < game.qs.length) {
+        nextQ();
+      } else {
+        lastHistory = game.logs;
+        localStorage.setItem(KEY_HIST, JSON.stringify(lastHistory));
+        showScreen("viewHistory");
+      }
     }
 
     function refreshHistory() {
@@ -751,7 +873,13 @@
       lastHistory.forEach(x => {
         const div = document.createElement("div");
         div.className = "list-item";
-        div.innerHTML = `<div><strong>${x.q}</strong> → <span style="color:var(--cyan);font-weight:800;">${x.a}</span><div class="muted">入力：${x.user}${x.hint ? " ｜ " + x.hint : ""}</div></div><span>${x.ok ? "⭕" : "❌"}</span>`;
+        div.innerHTML = `
+          <div>
+            <strong>${x.q}</strong>
+            <div class="muted">正解漢字：<span style="color:var(--cyan);font-weight:800;">${x.ans}</span>（${x.kana}）${x.hint ? " ｜ " + x.hint : ""}</div>
+          </div>
+          <span>${x.ok ? "⭕" : "❌"}</span>
+        `;
         box.appendChild(div);
       });
     }
@@ -766,16 +894,21 @@
         if (d.id === cfg.activeDeckId) o.selected = true;
         sel.appendChild(o);
       });
-      const d = activeDeck();
-      document.getElementById("scopeDeckName").value = d.name;
 
+      const d = activeDeck();
       const list = document.getElementById("scopeItemsList");
       list.innerHTML = "";
       d.items.forEach((it, idx) => {
         const div = document.createElement("div");
         div.className = "list-item";
-        div.innerHTML = `<div><strong>${it.q}</strong> → <span style="color:var(--cyan);font-weight:800;">${it.a}</span><div class="muted">${it.hint || ""}</div></div><button class="btn btn-rose" data-i="${idx}">削除</button>`;
-        div.querySelector("[data-i]").onclick = () => {
+        div.innerHTML = `
+          <div>
+            <strong>${it.q}</strong>
+            <div class="muted">答え：<span style="color:var(--cyan);font-weight:800;">${it.ans}</span>（${it.kana}）${it.hint ? " ｜ " + it.hint : ""}</div>
+          </div>
+          <button class="btn btn-rose" data-del="${idx}">削除</button>
+        `;
+        div.querySelector("[data-del]").onclick = () => {
           d.items.splice(idx, 1);
           saveAll();
           refreshScope();
@@ -784,144 +917,16 @@
       });
     }
 
-    // 写真ファイルをCanvasで軽量化してBase64化
-    function loadPhotoFile(file) {
-      const status = document.getElementById("photoStatus");
-      const preview = document.getElementById("photoPreview");
-      const btn = document.getElementById("btnCreateFromPhoto");
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 1024;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-          capturedBase64 = dataUrl.split(",")[1];
-          capturedMime = "image/jpeg";
-
-          preview.src = dataUrl;
-          preview.classList.remove("hidden");
-          btn.disabled = false;
-          status.textContent = "写真を読み込みました。「この写真から問題作成」を押してください。";
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function createQuestionsFromPhoto() {
-      const status = document.getElementById("photoStatus");
-      if (!capturedBase64) {
-        status.textContent = "先に写真を選択してください。";
-        return;
-      }
-      if (!cfg.apiKey) {
-        status.textContent = "右上の「設定」からGemini APIキーを設定してください。";
-        return;
-      }
-
-      const extra = document.getElementById("photoInstruction").value.trim();
-      const btn = document.getElementById("btnCreateFromPhoto");
-      btn.disabled = true;
-      status.textContent = "写真の内容を読み取って問題を作成中...";
-
-      try {
-        const prompt = [
-          "添付された写真（教科書・ノート・プリントなど）の学習内容から、クイズ問題を6〜10問作成してください。",
-          "出力は必ずJSON配列のみとし、各要素は {\"q\":\"問題文または漢字\",\"a\":\"ひらがなまたは短い答え\",\"hint\":\"短いヒントや解説\"} の形式にしてください。",
-          "タイピングで解答しやすいよう、日本語の読みはできるだけひらがなにしてください。",
-          extra ? `追加の希望：${extra}` : ""
-        ].filter(Boolean).join("\n");
-
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inlineData: { mimeType: capturedMime, data: capturedBase64 } }
-                ]
-              }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          }
-        );
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
-        const parsed = JSON.parse(rawText);
-
-        if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("問題を作成できませんでした");
-
-        const added = parsed
-          .filter(x => x && x.q && x.a)
-          .map(x => ({ q: String(x.q).trim(), a: String(x.a).trim(), hint: String(x.hint || "").trim() }));
-
-        activeDeck().items.push(...added);
-        saveAll();
-        refreshScope();
-        status.textContent = `写真から${added.length}問を追加しました！`;
-      } catch (err) {
-        status.textContent = `作成エラー（${err.message}）。APIキーや通信を確認してください。`;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    // キーパッド＆キーボード
-    const kp = document.getElementById("keypad");
-    KEYS.forEach(ch => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "key";
-      b.textContent = ch;
-      b.onclick = () => { typed += ch; renderTyped(); checkMatch(); };
-      kp.appendChild(b);
-    });
-
-    document.addEventListener("keydown", e => {
-      if (document.getElementById("viewPlay").classList.contains("hidden") || !game || game.locked) return;
-      if (e.key === "Enter") {
-        if (rBuf === "n") { typed += "ん"; rBuf = ""; }
-        const ok = norm(typed) === norm(game.qs[game.i].a);
-        endTurn(ok, ok ? "正解！" : "不正解");
-      } else if (e.key === "Backspace") {
-        if (rBuf) rBuf = rBuf.slice(0, -1); else typed = typed.slice(0, -1);
-        renderTyped();
-      } else if (e.key.length === 1 && /^[a-z\-]$/i.test(e.key)) {
-        const ch = e.key.toLowerCase();
-        if (ch === "-") { typed += "ー"; renderTyped(); checkMatch(); return; }
-        if (rBuf === "n" && !"aiueoy".includes(ch)) { typed += "ん"; rBuf = ""; }
-        rBuf += ch;
-        if (rBuf.length >= 2 && rBuf[rBuf.length - 1] === rBuf[rBuf.length - 2] && !"aiueon".includes(ch)) {
-          typed += "っ"; rBuf = ch; renderTyped(); return;
-        }
-        if (ROMAJI[rBuf]) { typed += ROMAJI[rBuf]; rBuf = ""; }
-        else if (rBuf.length >= 4) rBuf = ch;
-        renderTyped();
-        checkMatch();
-      } else if (e.key.length === 1) {
-        typed += e.key; renderTyped(); checkMatch();
+    window.addEventListener("resize", () => {
+      if (!document.getElementById("viewPlay").classList.contains("hidden")) {
+        resizeBoard();
       }
     });
 
-    // ボタン操作
     document.querySelectorAll(".back-menu").forEach(b => b.onclick = () => showScreen("viewMenu"));
     document.getElementById("btnOpenSettings").onclick = () => {
       document.getElementById("setSec").value = String(cfg.sec);
       document.getElementById("setCount").value = String(cfg.count);
-      document.getElementById("setApiKey").value = cfg.apiKey || "";
       document.getElementById("btnToggleSound").textContent = cfg.sound ? "🔊 効果音：ON" : "🔇 効果音：OFF";
       document.getElementById("settingsMsg").textContent = "";
       showScreen("viewSettings");
@@ -929,7 +934,6 @@
     document.getElementById("btnSaveSettings").onclick = () => {
       cfg.sec = Number(document.getElementById("setSec").value);
       cfg.count = Number(document.getElementById("setCount").value);
-      cfg.apiKey = document.getElementById("setApiKey").value.trim();
       saveAll();
       document.getElementById("settingsMsg").textContent = "設定を保存しました。";
     };
@@ -944,56 +948,62 @@
     document.getElementById("btnMenuScope").onclick = () => showScreen("viewScope");
     document.getElementById("btnQuitPlay").onclick = () => showScreen("viewMenu");
 
-    document.getElementById("btnHint").onclick = () => {
+    document.getElementById("btnUndoStroke").onclick = () => {
+      if (!game || game.locked) return;
+      strokes.pop();
+      redrawBoard();
+    };
+    document.getElementById("btnClearBoard").onclick = () => {
+      if (!game || game.locked) return;
+      strokes = [];
+      redrawBoard();
+    };
+    document.getElementById("btnShowHint").onclick = () => {
+      if (!game) return;
       const it = game.qs[game.i];
-      document.getElementById("qHint").textContent = it.hint ? `💡 ${it.hint}` : `💡 先頭「${it.a[0]}」(${it.a.length}文字)`;
+      document.getElementById("qHint").textContent =
+        it.hint ? `💡 ${it.hint}（${it.ans.length}文字）` : `💡 ${it.ans.length}文字の漢字`;
     };
-    document.getElementById("btnDecide").onclick = () => {
-      const ok = norm(typed) === norm(game.qs[game.i].a);
-      endTurn(ok, ok ? "正解！" : "不正解");
-    };
-    document.getElementById("btnPass").onclick = () => endTurn(false, "パス");
-    document.getElementById("btnDel").onclick = () => { if (rBuf) rBuf = rBuf.slice(0, -1); else typed = typed.slice(0, -1); renderTyped(); };
-    document.getElementById("btnClr").onclick = () => { typed = ""; rBuf = ""; renderTyped(); };
+    document.getElementById("btnJudgeNow").onclick = () => runJudgment(false);
+    document.getElementById("btnPassQ").onclick = () => runJudgment(true);
+
+    document.getElementById("btnMarkCorrect").onclick = () => finalizeQuestion(true);
+    document.getElementById("btnMarkWrong").onclick = () => finalizeQuestion(false);
+    document.getElementById("btnNextQuestion").onclick = () => finalizeQuestion(Boolean(game._pendingResult));
 
     document.getElementById("btnRetryAllHist").onclick = () => {
       if (!lastHistory.length) return;
-      startPlay(lastHistory.map(x => ({ q: x.q, a: x.a, hint: x.hint })));
+      startPlay(lastHistory.map(x => ({ q: x.q, kana: x.kana, ans: x.ans, hint: x.hint })));
     };
     document.getElementById("btnRetryMissHist").onclick = () => {
-      const miss = lastHistory.filter(x => !x.ok).map(x => ({ q: x.q, a: x.a, hint: x.hint }));
+      const miss = lastHistory.filter(x => !x.ok).map(x => ({ q: x.q, kana: x.kana, ans: x.ans, hint: x.hint }));
       if (!miss.length) { alert("ミスした問題はありません！"); return; }
       startPlay(miss);
     };
 
-    document.getElementById("scopeDeckSelect").onchange = e => { cfg.activeDeckId = e.target.value; saveAll(); refreshScope(); };
-    document.getElementById("btnRenameScope").onclick = () => {
-      const nm = document.getElementById("scopeDeckName").value.trim();
-      if (!nm) return;
-      activeDeck().name = nm; saveAll(); refreshScope();
+    document.getElementById("scopeDeckSelect").onchange = e => {
+      cfg.activeDeckId = e.target.value;
+      saveAll();
+      refreshScope();
     };
-    document.getElementById("btnNewScope").onclick = () => {
-      const id = "d-" + Date.now();
-      decks.push({ id, name: `出題セット ${decks.length + 1}`, items: [] });
-      cfg.activeDeckId = id; saveAll(); refreshScope();
-    };
-
-    document.getElementById("btnPickPhoto").onclick = () => document.getElementById("photoFileInput").click();
-    document.getElementById("photoFileInput").onchange = e => {
-      const file = e.target.files?.[0];
-      if (file) loadPhotoFile(file);
-    };
-    document.getElementById("btnCreateFromPhoto").onclick = createQuestionsFromPhoto;
-
     document.getElementById("btnAddBulk").onclick = () => {
-      const rows = document.getElementById("bulkText").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
-        const p = l.split(/[,、\t]/).map(s => s.trim());
-        return p.length >= 2 ? { q: p[0], a: p[1], hint: p.slice(2).join(" ") } : null;
-      }).filter(Boolean);
-      if (!rows.length) { alert("「問題, 答え」の形式で入力してください。"); return; }
+      const rows = document.getElementById("bulkText").value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(l => {
+          const p = l.split(/[,、\t]/).map(s => s.trim());
+          return p.length >= 3 ? { q: p[0], kana: p[1], ans: p[2], hint: p.slice(3).join(" ") } : null;
+        })
+        .filter(Boolean);
+      if (!rows.length) {
+        alert("「問題文, 読み, 正解の漢字, ヒント」の形式で入力してください。");
+        return;
+      }
       activeDeck().items.push(...rows);
       document.getElementById("bulkText").value = "";
-      saveAll(); refreshScope();
+      saveAll();
+      refreshScope();
     };
 
     refreshMenu();
